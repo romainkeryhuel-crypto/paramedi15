@@ -1,0 +1,41 @@
+[
+ {
+  "id": "pansements-sans-ordonnance",
+  "date": "2026-12-24",
+  "categorie": "La profession",
+  "titre": "Pansements : plus besoin d’ordonnance pour certaines plaies",
+  "resume": "À partir du 1er janvier 2027, un infirmier libéral pourra soigner une plaie non chirurgicale sans passage préalable chez le médecin.",
+  "texte": [
+   "Le soin sera remboursé comme s’il avait été prescrit. C’est l’une des mesures de l’avenant 11, l’accord signé en 2026 entre les infirmiers libéraux et l’Assurance maladie.",
+   "L’ordonnance reste nécessaire après une opération et pour les pansements lourds ou complexes. En cas de doute, appelez-nous avant de vous déplacer."
+  ],
+  "lien": {
+   "texte": "L’avenant 11 sur ameli.fr",
+   "url": "https://www.ameli.fr/infirmier/textes-reference/convention/avenants"
+  }
+ },
+ {
+  "id": "groupes-habiletes-sociales",
+  "date": "2026-12-24",
+  "categorie": "Au cabinet",
+  "titre": "Groupes d’habiletés sociales : session de février à juin 2027",
+  "resume": "Le lundi soir, en petit groupe de six, pour les jeunes adultes et les adultes autistes sans déficience intellectuelle.",
+  "texte": [
+   "Les groupes sont animés au cabinet par une neuropsychologue et une orthophoniste, sur quinze séances. Jeunes adultes de 18h30 à 20h, adultes de 20h à 21h30."
+  ],
+  "lien": {
+   "texte": "Tarifs et inscription",
+   "url": "https://melissadailly.fr/groupes/"
+  }
+ },
+ {
+  "id": "nouveau-site",
+  "date": "2026-12-24",
+  "categorie": "Au cabinet",
+  "titre": "Le cabinet a son site",
+  "resume": "Tous les professionnels du 10-12 villa Thoreton sont maintenant réunis à la même adresse, sur internet aussi.",
+  "texte": [
+   "Le site se complétera dans les semaines qui viennent, avec les fiches de l’équipe infirmière. Vous trouverez ici la vie du cabinet et ce qui change pour vous dans la profession infirmière."
+  ]
+ }
+]
