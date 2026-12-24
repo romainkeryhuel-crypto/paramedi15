@@ -1,6 +1,6 @@
 /* Demande de rappel : le quartier choisit les infirmiers, le mail de garde est toujours en copie. Rien n'est envoyé au site. */
 (function () {
-var d = document, G = 'infirmiersparamedi15@gmail.com', I = window.INF = {"romain": {"nom": "Romain et son binôme", "duo": true, "mails": [], "complet": false, "h": "De 6h à 17h, 7j/7", "q": ["073", "074", "075", "076", "077", "078", "079", "080", "081", "082"], "gens": [{"nom": "Romain Keryhuel", "tel": "06 65 94 24 20", "sang": true, "note": "Pour ses patients chroniques seulement"}]}, "gaelle": {"nom": "Gaelle et son binôme", "duo": true, "mails": ["gaellegaudron91@gmail.com"], "complet": false, "h": "De 6h à 14h30, 7j/7", "q": ["074", "075", "078", "079", "081", "082"], "gens": [{"nom": "Gaelle Gaudron", "tel": "06 72 79 62 53", "sang": true, "note": ""}]}}, f = d.getElementById('demande'); if (!f) return;
+var d = document, G = 'infirmiersparamedi15@gmail.com', I = window.INF = {"romain": {"nom": "Romain et Arnaud", "duo": true, "mails": [], "complet": false, "h": "De 6h à 17h, 7j/7", "q": ["073", "074", "075", "076", "077", "078", "079", "080", "081", "082"], "gens": [{"nom": "Romain Keryhuel", "tel": "06 65 94 24 20", "sang": true, "note": "Pour ses patients chroniques seulement"}]}, "gaelle": {"nom": "Gaelle et Carole", "duo": true, "mails": ["gaellegaudron91@gmail.com"], "complet": false, "h": "De 6h à 14h30, 7j/7", "q": ["074", "075", "078", "079", "081", "082"], "gens": [{"nom": "Gaelle Gaudron", "tel": "06 72 79 62 53", "sang": true, "note": ""}]}}, f = d.getElementById('demande'); if (!f) return;
 var $ = function (id) { return d.getElementById(id); }, st = $('statut'), sec = $('secours'), txt = $('texte'), sel = f.elements.quartier, cible = '', vole = $('rappel');
 function qui() { var l = cible ? [I[cible]] : Object.keys(I).map(function (k) { return I[k]; }).filter(function (b) { return sel.value && b.q.indexOf(sel.value) >= 0; }); return l.filter(function (b) { return b.mails.length; }); }
 function etat() { var l = qui(), g = [].concat.apply([], l.map(function (b) { return b.gens; })).map(function (x) { return x.nom; }), n = g.length > 1 ? g.slice(0, -1).join(', ') + ' et ' + g[g.length - 1] : g[0] || '';
@@ -28,4 +28,17 @@ location.href = 'mailto:' + (a.length ? a.join(',') + '?cc=' + G + '&' : G + '?'
 });
 $('copier').addEventListener('click', function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(txt.textContent).then(function () { b.textContent = 'Texte copié'; son('bravo'); }); });
 etat();
+/* accueil : le métier d'abord */
+function voir(k) { var o; [].forEach.call(d.querySelectorAll('.pan'), function (x) { x.hidden = x.dataset.p !== k; if (!x.hidden) o = x; }); if (o) setTimeout(function () { o.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 60); }
+[].forEach.call(d.querySelectorAll('[name=metier]'), function (x) { x.checked = false; x.addEventListener('change', function () { voir(x.value); }); });
+[].forEach.call(d.querySelectorAll('.pan[data-p]'), function (p) { var s = p.querySelector('.suite'); if (!s) return;
+[].forEach.call(p.querySelectorAll('.puces input'), function (x) { x.checked = false; x.addEventListener('change', function () { s.hidden = false; [].forEach.call(s.querySelectorAll('.rep'), function (r) { r.hidden = r.dataset.r !== x.value; }); }); });
+var b = p.querySelector('[data-mini]'), m = p.querySelector('.mini'); if (!b) return;
+b.addEventListener('click', function () { m.hidden = false; m.elements.nom.focus(); });
+m.addEventListener('submit', function (e) { e.preventDefault(); var E = m.elements, t = m.querySelector('[role=status]'), n = E.nom.value.trim(), l = E.tel.value.trim(), q = E.quand.value.trim(), f = !n ? E.nom : l.replace(/\D/g, '').length < 9 ? E.tel : !E.ok.checked ? E.ok : null;
+[E.nom, E.tel, E.ok].forEach(function (x) { x.classList.toggle('manque', x === f); }); t.classList.toggle('erreur', !!f);
+if (f) { t.textContent = f === E.nom ? 'Indiquez votre prénom et votre nom.' : f === E.tel ? 'Indiquez un téléphone complet.' : 'Cochez la case d’accord pour préparer le mail.'; son('oups'); f.focus(); return; }
+t.textContent = 'Votre messagerie s’ouvre. Il ne reste qu’à appuyer sur Envoyer.'; son('bravo');
+location.href = 'mailto:' + m.dataset.mail + '?subject=' + encodeURIComponent('Demande de rappel') + '&body=' + encodeURIComponent('Bonjour,\r\nPouvez-vous me rappeler, s’il vous plaît ?\r\n\r\nNom : ' + n + '\r\nTéléphone : ' + l + (q ? '\r\nQuand rappeler : ' + q : '') + '\r\n\r\nMerci.'); });
+});
 })();
