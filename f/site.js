@@ -29,7 +29,7 @@ if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme
 function quel(e) {
 var c = e.closest && e.closest('a,button,summary,.plan path[data-q],.accord'); if (!c || c.disabled) return '';
 if (c.matches('.son,.aide,[data-question],[type=submit],[data-muet]')) return '';
-if (c.matches('.tete nav>a')) return c.previousElementSibling.matches('a') ? 'bulle2' : 'bulle1';
+if (c.matches('.tete nav>a')) return c.hash ? 'bulle2' : 'bulle1';
 if (c.matches('summary')) return c.parentNode.open ? 'ferme' : 'ouvre';
 if (c.matches('[data-q],.accord')) return 'choix';
 return 'touche';
@@ -61,9 +61,9 @@ addEventListener('beforeprint', function () { l.forEach(function (e) { e.classLi
 })();
 (function () {
 var TEL = '06 65 94 24 20', d = document, $ = function (t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
-var menu = d.querySelector('.menu');
-d.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (menu.open) { menu.open = false; menu.firstElementChild.focus(); } else if (box && !box.hidden) fermer(); } });
+var menus = [].slice.call(d.querySelectorAll('.menu'));
+d.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && (!m.contains(e.target) || e.target.closest('li a'))) m.open = false; }); });
+d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = menus.filter(function (x) { return x.open; })[0]; if (m) { m.open = false; m.firstElementChild.focus(); } else if (box && !box.hidden) fermer(); } });
 var infi = ['Un soin infirmier', 'soin'], pro = ['Un autre professionnel', 'metiers'], debut = ['Autre question', 'debut'];
 var tel = ['Appeler le ' + TEL, 'tel:+33665942420'], mail = ['Écrire au mail de garde', '/infirmiers/#message'];
 var N = {
@@ -76,6 +76,7 @@ horaires: ['Les infirmiers passent 7 jours sur 7, à domicile ou au cabinet sur 
 ordo: ['Oui, pour que la plupart des soins infirmiers soient remboursés. À partir du 1er janvier 2027, le pansement d’une plaie non chirurgicale sera remboursé sans ordonnance.', [], [infi, ['Combien ça coûte ?', 'prix'], debut]],
 prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %.', [['Source : Santé.fr', 'https://www.sante.fr/node/8753679']], [infi, debut]],
 prep: ['L’ordonnance, la carte Vitale, l’attestation de mutuelle et, si vous en avez un, le compte rendu d’hospitalisation.', [], [infi, debut]],
+sang: ['Oui, mais pas tous les infirmiers : une petite goutte rouge indique ceux qui en font. Nous travaillons surtout avec les laboratoires Biogroup, et parfois avec Cerballiance. Si vous avez un autre laboratoire, dites-le-nous en appelant.', [tel, ['Voir nos infirmiers', '/infirmiers/#equipe']], [['Quoi préparer ?', 'prep'], debut]],
 venir: ['10-12 villa Thoreton, 75015 Paris, au rez-de-chaussée avec une rampe. Métro Lourmel, ligne 8, à 4 minutes à pied.', [['Ouvrir l’itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=12+villa+Thoreton+75015+Paris']], [debut]],
 metiers: ['Qui souhaitez-vous voir ?', [], [['Neuropsychologue', 'neuro'], ['Sage-femme', 'sage'], ['Ostéopathe', 'osteo'], ['Orthophoniste', 'ortho'], infi]],
 neuro: ['Mélissa Dailly, psychologue TCC et neuropsychologue, reçoit à partir de 8 ans.', [['Voir sa page', '/neuropsychologue/']], [debut]],
@@ -84,12 +85,14 @@ osteo: ['Yanis Hannouche, ostéopathe, reçoit du nourrisson à la personne âg�
 ortho: ['Une orthophoniste s’installe au cabinet en janvier 2027.', [['Voir la page', '/orthophoniste/']], [debut]],
 medecin: ['Dans le 15e, la CPTS aide les habitants à trouver un médecin traitant. Téléphone : 07 65 81 12 57.', [['Appeler la CPTS', 'tel:+33765811257'], ['Qui contacter selon la situation', '/coordination/']], [['Un maintien à domicile compliqué', 'dac'], debut]],
 dac: ['Quand la situation devient complexe à la maison, le DAC Paris Ouest aide gratuitement les habitants des 7e, 15e et 16e et leurs proches. Téléphone : 01 44 19 61 60.', [['Appeler le DAC', 'tel:+33144196160'], ['Qui contacter selon la situation', '/coordination/']], [infi, debut]],
+garde: ['Le soir ou le week-end, SOS Médecins répond au 01 47 07 77 77 et Urgences Médicales de Paris au 01 53 94 94 94. Vous pouvez aussi appeler le 15, qui vous oriente vers un médecin de garde.', [['Appeler SOS Médecins', 'tel:+33147077777'], ['Tous les contacts utiles', '/coordination/']], [debut]],
+pharma: ['Pour trouver la pharmacie de garde la plus proche, le plus simple est monpharmacien-idf.fr.', [['Trouver une pharmacie', 'https://monpharmacien-idf.fr'], ['Tous les contacts utiles', '/coordination/']], [debut]],
 actu: ['La vie du cabinet et ce qui change dans la profession sont dans nos actualités.', [['Lire les actualités', '/actualites/']], [debut]],
 urgence: ['Si c’est une urgence, n’attendez pas de réponse ici : appelez le 15, ou le 112. Par SMS, pour les personnes sourdes ou malentendantes : 114.', [['Appeler le 15', 'tel:15']], [debut]],
 crise: ['Vous comptez, et vous pouvez en parler maintenant. Le 3114 répond jour et nuit, gratuitement. En danger immédiat, appelez le 15.', [['Appeler le 3114', 'tel:3114'], ['Appeler le 15', 'tel:15']], [debut]],
 rien: ['Je ne connais pas la réponse, mais un infirmier peut vous la donner. Appelez-nous, ou écrivez au mail de garde.', [tel, mail], [pro, debut]]
 };
-var R = [[/suicid|me tuer|en finir|envie de mourir|plus envie de vivre/, 'crise'], [/urgen|malaise|respire|etouff|poitrine|inconscient|hemorrag|saigne beaucoup|avc|paralys/, 'urgence'], [/psychiatre/, 'rien'], [/medecin traitant|trouver un medecin|cherche.{0,12}medecin|cpts|generaliste/, 'medecin'], [/\bdac\b|aidant|autonomie|sortie d.?hopital|retour a (la maison|domicile)|maintien a domicile|aide a domicile|personne agee/, 'dac'], [/ordonnance|prescription/, 'ordo'], [/prix|tarif|cout|combien|rembours|payer/, 'prix'], [/preparer|apporter|premier (soin|passage)|vitale|mutuelle/, 'prep'], [/sage.?femme|grossesse|enceinte|gyneco|accouch|maternite|allait/, 'sage'], [/psy(?!chiatr)|tdah|anxi|depress|autis/, 'neuro'], [/osteo|mal (au|de) dos|lombalg/, 'osteo'], [/orthophon|langage|begai|dyslex/, 'ortho'], [/actualit|news|nouvelle|evenement/, 'actu'], [/sang|pansement|plaie|escarre|cicatri|injection|piqure|perf|vaccin|pilulier|medicament|diabet|insulin|toilette|sonde|stomie|palliati|psychiatr/, 'soin'], [/heure|horaire|ouvert|dimanche|week|ferie/, 'horaires'], [/adresse|metro|venir|bus|parking|fauteuil|situe/, 'venir'], [/soin|infirm|domicile/, 'soin'], [/bonjour|bonsoir|salut/, 'debut']];
+var R = [[/suicid|me tuer|en finir|envie de mourir|plus envie de vivre/, 'crise'], [/urgen|malaise|respire|etouff|poitrine|inconscient|hemorrag|saigne beaucoup|avc|paralys/, 'urgence'], [/psychiatre/, 'rien'], [/sos medecin|medecin de garde|medecin.{0,20}(soir|nuit|week|dimanche)/, 'garde'], [/pharmacie/, 'pharma'], [/medecin traitant|trouver un medecin|cherche.{0,12}medecin|cpts|generaliste/, 'medecin'], [/\bdac\b|aidant|autonomie|sortie d.?hopital|retour a (la maison|domicile)|maintien a domicile|aide a domicile|personne agee/, 'dac'], [/prises? de sang|bilan sanguin|prelevement|laboratoire|labo\b|biogroup|cerballiance/, 'sang'], [/ordonnance|prescription/, 'ordo'], [/prix|tarif|cout|combien|rembours|payer/, 'prix'], [/preparer|apporter|premier (soin|passage)|vitale|mutuelle/, 'prep'], [/sage.?femme|grossesse|enceinte|gyneco|accouch|maternite|allait/, 'sage'], [/psy(?!chiatr)|tdah|anxi|depress|autis/, 'neuro'], [/osteo|mal (au|de) dos|lombalg/, 'osteo'], [/orthophon|langage|begai|dyslex/, 'ortho'], [/actualit|news|nouvelle|evenement/, 'actu'], [/sang|pansement|plaie|escarre|cicatri|injection|piqure|perf|vaccin|pilulier|medicament|diabet|insulin|toilette|sonde|stomie|palliati|psychiatr/, 'soin'], [/heure|horaire|ouvert|dimanche|week|ferie/, 'horaires'], [/adresse|metro|venir|bus|parking|fauteuil|situe/, 'venir'], [/soin|infirm|domicile/, 'soin'], [/bonjour|bonsoir|salut/, 'debut']];
 var btn = $('button', 'aide', 'Une question ?'), box, fil, minute;
 btn.type = 'button'; d.body.appendChild(btn);
 function fermer() { son('ferme'); box.hidden = true; btn.hidden = false; btn.focus(); }

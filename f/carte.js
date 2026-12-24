@@ -1,6 +1,6 @@
 (function () {
 var d = document, res = d.getElementById('resultat'), q = [].slice.call(d.querySelectorAll('[data-q]')), nom = {}, choisi = '', G = 'infirmiersparamedi15@gmail.com', dest = '';
-var I = {"romain": {"nom": "Romain et son binôme", "duo": true, "mails": [], "complet": false, "h": "De 6h à 17h, 7j/7", "q": ["073", "074", "075", "076", "077", "078", "079", "080", "081", "082"], "gens": [{"nom": "Romain Keryhuel", "tel": "06 65 94 24 20"}]}, "gaelle": {"nom": "Gaelle et son binôme", "duo": true, "mails": ["gaellegaudron91@gmail.com"], "complet": false, "h": "De 6h à 14h30, 7j/7", "q": ["074", "075", "078", "079", "081", "082"], "gens": [{"nom": "Gaelle Gaudron", "tel": "06 72 79 62 53"}]}};
+var I = {"romain": {"nom": "Romain et son binôme", "duo": true, "mails": [], "complet": false, "h": "De 6h à 17h, 7j/7", "q": ["073", "074", "075", "076", "077", "078", "079", "080", "081", "082"], "gens": [{"nom": "Romain Keryhuel", "tel": "06 65 94 24 20", "sang": false}]}, "gaelle": {"nom": "Gaelle et son binôme", "duo": true, "mails": ["gaellegaudron91@gmail.com"], "complet": false, "h": "De 6h à 14h30, 7j/7", "q": ["074", "075", "078", "079", "081", "082"], "gens": [{"nom": "Gaelle Gaudron", "tel": "06 72 79 62 53", "sang": true}]}};
 function copie(p) { return p.mails.slice(1).concat(p.complet && p.mails.length === p.gens.length ? [] : [G]); }
 function vers(id) { dest = I[id] && I[id].mails.length ? id : ''; var p = I[dest], n = p && copie(p).indexOf(G) >= 0;
 d.getElementById('vers').textContent = p ? 'Votre demande part à ' + p.gens.map(function (x) { return x.nom; }).join(' et ') + (n ? ', avec le mail de garde du cabinet en copie' : '') + (p.duo ? '. L’un des deux infirmiers du binôme vous répondra.' : '.') : 'Votre demande part au mail de garde du cabinet infirmier' + (I[id] && I[id].duo ? ', qui prévient le binôme de ' + I[id].gens[0].nom.split(' ')[0] + '.' : '.');
@@ -16,7 +16,7 @@ res.children[1].textContent = s ? 'Une partie de l’équipe passe dans le 16e. 
 Object.keys(I).forEach(function (k) { var b = I[k]; if (b.q.indexOf(id) < 0) return;
 var n = d.createElement('div'); n.className = 'mini'; var p = function (t, cl) { var x = d.createElement('p'); x.textContent = t; if (cl) x.className = cl; n.appendChild(x); };
 p(b.duo ? 'Binôme d’infirmiers' : 'Infirmier', 'ruban'); p(b.nom, 'qui'); p(b.h);
-b.gens.forEach(function (g) { var x = d.createElement('p'), a = d.createElement('a'); x.textContent = g.nom + ' : '; a.textContent = g.tel; a.href = 'tel:' + g.tel.replace(/ /g, ''); x.appendChild(a); n.appendChild(x); });
+b.gens.forEach(function (g) { var x = d.createElement('p'), a = d.createElement('a'); x.textContent = g.nom + ' : '; a.textContent = g.tel; a.href = 'tel:' + g.tel.replace(/ /g, ''); x.appendChild(a); if (g.sang) { var s = d.createElement('span'); s.className = 'sang'; s.innerHTML = '<svg class="goutte" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 5 7 8.600 7 12.300a7 7 0 0 1-14 0c0-3.700 3-7.300 7-12.300z" fill="#C8321E"/></svg>Prises de sang'; x.appendChild(s); } n.appendChild(x); });
 var m = d.createElement('a'); m.href = '#message'; m.dataset.a = k; m.textContent = b.duo ? 'Écrire au binôme' : 'Envoyer un mail'; n.appendChild(m); res.appendChild(n); });
 if (!e.dataset.n || innerWidth < 800) res.scrollIntoView({ block: 'nearest' });
 }); });
