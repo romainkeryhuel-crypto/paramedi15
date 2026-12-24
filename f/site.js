@@ -1,15 +1,15 @@
 /* Sons et retours tactiles. Les sons sont fabriqués par le navigateur, aucun fichier à charger. */
 (function () {
-var d = document, ctx, actif = true, b = d.querySelector('.son');
+var d = document, ctx, sortie, actif = true, b = d.querySelector('.son');
 try { actif = localStorage.getItem('son') !== 'non'; } catch (e) {}
 function note(f, t, dur, vol, type, f2) {
 var o = ctx.createOscillator(), g = ctx.createGain(), n = ctx.currentTime + t;
 o.type = type || 'sine'; o.frequency.setValueAtTime(f, n); if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + dur);
 g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
-o.connect(g); g.connect(ctx.destination); o.start(n); o.stop(n + dur + 0.02);
+o.connect(g); g.connect(sortie); o.start(n); o.stop(n + dur + 0.02);
 }
 var S = {
-touche: function () { note(520, 0, 0.07, 0.09, 'sine', 340); note(1500, 0, 0.018, 0.02, 'triangle'); },
+touche: function () { note(700, 0, 0.085, 0.1, 'triangle', 460); note(1900, 0, 0.025, 0.045, 'triangle'); },
 choix: function () { note(587, 0, 0.09, 0.08); note(880, 0.055, 0.13, 0.07); },
 ouvre: function () { note(392, 0, 0.13, 0.07, 'sine', 620); },
 ferme: function () { note(560, 0, 0.12, 0.06, 'sine', 350); },
@@ -19,7 +19,7 @@ oups: function () { note(262, 0, 0.12, 0.08, 'triangle'); note(220, 0.1, 0.18, 0
 };
 window.son = function (n) {
 if (!actif) return;
-try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); S[n](); if (n !== 'recu' && navigator.vibrate) navigator.vibrate(n === 'oups' ? [12, 50, 12] : 8); } catch (e) {}
+try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); var fort = ctx.createGain(), mur = ctx.createDynamicsCompressor(); fort.gain.value = 5.5; mur.threshold.value = -10; mur.ratio.value = 8; mur.attack.value = 0.002; mur.release.value = 0.08; fort.connect(mur); mur.connect(ctx.destination); sortie = fort; } if (ctx.state === 'suspended') ctx.resume(); S[n](); if (n !== 'recu' && navigator.vibrate) navigator.vibrate(n === 'oups' ? [12, 50, 12] : 8); } catch (e) {}
 window.dernierSon = n;
 };
 function etat() { b.setAttribute('aria-pressed', actif); b.setAttribute('aria-label', actif ? 'Couper les sons' : 'Activer les sons'); b.title = b.getAttribute('aria-label'); }
@@ -43,7 +43,8 @@ var v = new IntersectionObserver(function (r) { r.forEach(function (i) { if (!i.
 [].forEach.call(i.target.querySelectorAll('[data-compte]'), function (s) { var n = +s.dataset.compte, t0 = 0; requestAnimationFrame(function pas(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 900); s.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); }); });
 if (i.target.classList.contains('bulles') && innerWidth < 700) setTimeout(function () { i.target.scrollTo({ left: 90, behavior: 'smooth' }); setTimeout(function () { if (i.target.scrollLeft < 140) i.target.scrollTo({ left: 0, behavior: 'smooth' }); }, 700); }, 500); }); }, { threshold: 0.35 });
 [].forEach.call(d.querySelectorAll('.zone-m,.bulles,h2 mark'), function (e) { e.classList.add('anime'); v.observe(e); });
-var m = d.querySelector('.mascotte'); if (m) { m.style.pointerEvents = 'auto'; m.addEventListener('click', function () { m.classList.remove('coucou'); void m.getBoundingClientRect(); m.classList.add('coucou'); son('recu'); }); }
+var m = d.querySelector('.mascotte'); if (m) { var mots = ['Bonjour !', 'On se relaie, vous nous connaissez tous les deux.', 'Pensez à votre carte Vitale !', 'À domicile, 7 jours sur 7.', 'Une question ? Touchez une bulle plus bas.'], tour = 0, fin, bu = d.querySelector('.bulle');
+m.addEventListener('click', function () { m.classList.remove('coucou'); void m.getBoundingClientRect(); m.classList.add('coucou'); bu.hidden = false; bu.textContent = mots[tour++ % mots.length]; bu.style.animation = 'none'; void bu.offsetWidth; bu.style.animation = ''; clearTimeout(fin); fin = setTimeout(function () { bu.hidden = true; }, 3200); son('recu'); }); }
 }
 /* apparition douce des blocs au défilement */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
@@ -76,12 +77,14 @@ neuro: ['Mélissa Dailly, psychologue TCC et neuropsychologue, reçoit à partir
 sage: ['Lorinda Tann, sage-femme conventionnée, assure le suivi de grossesse et le suivi gynécologique.', [['Voir sa page', '/sage-femme/']], [debut]],
 osteo: ['Yanis Hannouche, ostéopathe, reçoit du nourrisson à la personne âgée.', [['Voir sa page', '/osteopathe/']], [debut]],
 ortho: ['Une orthophoniste s’installe au cabinet en janvier 2027.', [['Voir la page', '/orthophoniste/']], [debut]],
+medecin: ['Dans le 15e, la CPTS aide les habitants à trouver un médecin traitant. Téléphone : 07 65 81 12 57.', [['Appeler la CPTS', 'tel:+33765811257'], ['Qui contacter selon la situation', '/coordination/']], [['Un maintien à domicile compliqué', 'dac'], debut]],
+dac: ['Quand la situation devient complexe à la maison, le DAC Paris Ouest aide gratuitement les habitants des 7e, 15e et 16e et leurs proches. Téléphone : 01 44 19 61 60.', [['Appeler le DAC', 'tel:+33144196160'], ['Qui contacter selon la situation', '/coordination/']], [infi, debut]],
 actu: ['La vie du cabinet et ce qui change dans la profession sont dans nos actualités.', [['Lire les actualités', '/actualites/']], [debut]],
 urgence: ['Si c’est une urgence, n’attendez pas de réponse ici : appelez le 15, ou le 112. Par SMS, pour les personnes sourdes ou malentendantes : 114.', [['Appeler le 15', 'tel:15']], [debut]],
 crise: ['Vous comptez, et vous pouvez en parler maintenant. Le 3114 répond jour et nuit, gratuitement. En danger immédiat, appelez le 15.', [['Appeler le 3114', 'tel:3114'], ['Appeler le 15', 'tel:15']], [debut]],
 rien: ['Je ne connais pas la réponse, mais un infirmier peut vous la donner. Appelez-nous, ou écrivez au mail de garde.', [tel, mail], [pro, debut]]
 };
-var R = [[/suicid|me tuer|en finir|envie de mourir|plus envie de vivre/, 'crise'], [/urgen|malaise|respire|etouff|poitrine|inconscient|hemorrag|saigne beaucoup|avc|paralys/, 'urgence'], [/psychiatre/, 'rien'], [/ordonnance|prescription/, 'ordo'], [/prix|tarif|cout|combien|rembours|payer/, 'prix'], [/preparer|apporter|premier (soin|passage)|vitale|mutuelle/, 'prep'], [/sage.?femme|grossesse|enceinte|gyneco|accouch|maternite|allait/, 'sage'], [/psy(?!chiatr)|tdah|anxi|depress|autis/, 'neuro'], [/osteo|mal (au|de) dos|lombalg/, 'osteo'], [/orthophon|langage|begai|dyslex/, 'ortho'], [/actualit|news|nouvelle|evenement/, 'actu'], [/sang|pansement|plaie|escarre|cicatri|injection|piqure|perf|vaccin|pilulier|medicament|diabet|insulin|toilette|sonde|stomie|palliati|psychiatr/, 'soin'], [/heure|horaire|ouvert|dimanche|week|ferie/, 'horaires'], [/adresse|metro|venir|bus|parking|fauteuil|situe/, 'venir'], [/soin|infirm|domicile/, 'soin'], [/bonjour|bonsoir|salut/, 'debut']];
+var R = [[/suicid|me tuer|en finir|envie de mourir|plus envie de vivre/, 'crise'], [/urgen|malaise|respire|etouff|poitrine|inconscient|hemorrag|saigne beaucoup|avc|paralys/, 'urgence'], [/psychiatre/, 'rien'], [/medecin traitant|trouver un medecin|cherche.{0,12}medecin|cpts|generaliste/, 'medecin'], [/\bdac\b|aidant|autonomie|sortie d.?hopital|retour a (la maison|domicile)|maintien a domicile|aide a domicile|personne agee/, 'dac'], [/ordonnance|prescription/, 'ordo'], [/prix|tarif|cout|combien|rembours|payer/, 'prix'], [/preparer|apporter|premier (soin|passage)|vitale|mutuelle/, 'prep'], [/sage.?femme|grossesse|enceinte|gyneco|accouch|maternite|allait/, 'sage'], [/psy(?!chiatr)|tdah|anxi|depress|autis/, 'neuro'], [/osteo|mal (au|de) dos|lombalg/, 'osteo'], [/orthophon|langage|begai|dyslex/, 'ortho'], [/actualit|news|nouvelle|evenement/, 'actu'], [/sang|pansement|plaie|escarre|cicatri|injection|piqure|perf|vaccin|pilulier|medicament|diabet|insulin|toilette|sonde|stomie|palliati|psychiatr/, 'soin'], [/heure|horaire|ouvert|dimanche|week|ferie/, 'horaires'], [/adresse|metro|venir|bus|parking|fauteuil|situe/, 'venir'], [/soin|infirm|domicile/, 'soin'], [/bonjour|bonsoir|salut/, 'debut']];
 var btn = $('button', 'aide', 'Une question ?'), box, fil, minute;
 btn.type = 'button'; d.body.appendChild(btn);
 function fermer() { son('ferme'); box.hidden = true; btn.hidden = false; btn.focus(); }
