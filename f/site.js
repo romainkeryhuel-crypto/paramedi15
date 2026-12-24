@@ -12,6 +12,8 @@ var S = {
 touche: function () { note(700, 0, 0.085, 0.1, 'triangle', 460); note(1900, 0, 0.025, 0.045, 'triangle'); },
 choix: function () { note(587, 0, 0.09, 0.08); note(880, 0.055, 0.13, 0.07); },
 ouvre: function () { note(392, 0, 0.13, 0.07, 'sine', 620); },
+bulle1: function () { note(440, 0, 0.13, 0.07, 'sine', 700); },
+bulle2: function () { note(494, 0, 0.13, 0.07, 'sine', 785); },
 ferme: function () { note(560, 0, 0.12, 0.06, 'sine', 350); },
 recu: function () { note(740, 0, 0.09, 0.045); note(988, 0.06, 0.12, 0.04); },
 bravo: function () { note(523, 0, 0.16, 0.07); note(659, 0.09, 0.16, 0.07); note(784, 0.18, 0.32, 0.08); },
@@ -27,6 +29,7 @@ if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme
 function quel(e) {
 var c = e.closest && e.closest('a,button,summary,.plan path[data-q],.accord'); if (!c || c.disabled) return '';
 if (c.matches('.son,.aide,[data-question],[type=submit],[data-muet]')) return '';
+if (c.matches('.tete nav>a')) return c.previousElementSibling.matches('a') ? 'bulle2' : 'bulle1';
 if (c.matches('summary')) return c.parentNode.open ? 'ferme' : 'ouvre';
 if (c.matches('[data-q],.accord')) return 'choix';
 return 'touche';
@@ -36,6 +39,8 @@ var x, y, vu = 0;
 d.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; }, true);
 d.addEventListener('pointerup', function (e) { if (e.button || Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) return; var n = quel(e.target); if (n) { vu = Date.now(); son(n); } }, true);
 d.addEventListener('click', function (e) { if (Date.now() - vu < 600 || e.target.matches('input')) return; var n = quel(e.target); if (n) son(n); }, true);
+/* menu du haut : la bulle a le temps de sonner avant le changement de page */
+d.addEventListener('click', function (e) { var a = e.target.closest('.tete nav>a'); if (!a || !actif || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.pathname === location.pathname) return; e.preventDefault(); setTimeout(function () { location.href = a.href; }, 150); });
 /* chiffres qui comptent, titres soulignés, mascotte */
 var calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if ('IntersectionObserver' in window && !calme) {
