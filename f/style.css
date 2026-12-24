@@ -90,3 +90,4 @@ body:has(#moi) .aide{display:none}
 @media(max-width:400px){.tete nav{font-size:15.500px}.menu summary{padding:0 11px;gap:6px}}
 @media(max-width:374px){.tete nav{font-size:14.500px;gap:0 6px}}
 @media(max-width:340px){.tete{padding-left:14px;padding-right:14px}.tete nav{font-size:14px}}
+.labos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px 56px;margin-top:30px}.labos .besoins{margin-top:10px}.labos .besoins a{padding:13px 0}.labos .besoins span{flex:1 1 200px;font-size:17px}#labos{scroll-margin-top:90px}
