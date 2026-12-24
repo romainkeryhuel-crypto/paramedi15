@@ -121,3 +121,4 @@ body:has(#moi) .aide{display:none}
 .visage{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:12px;box-shadow:0 0 0 4px #F0C94F}
 .mots{background:#fff;border-radius:18px;padding:18px;margin:0 0 14px}.mots blockquote{margin:0;padding-left:14px;border-left:4px solid #F0C94F;font-size:18px;line-height:1.45;color:#236889}
 .mots summary{margin-top:12px;padding:10px 0;min-height:44px;box-sizing:border-box;cursor:pointer;font-weight:600;color:#236889}.mots h5{margin:12px 0 2px;font:600 15px/1.4 Montserrat,sans-serif}.mots details p{margin:0;font-size:16px;line-height:1.5}
+@media(min-width:900px){.metiers{grid-template-columns:repeat(3,1fr)}}

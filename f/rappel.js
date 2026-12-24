@@ -39,6 +39,6 @@ m.addEventListener('submit', function (e) { e.preventDefault(); var E = m.elemen
 [E.nom, E.tel, E.ok].forEach(function (x) { x.classList.toggle('manque', x === f); }); t.classList.toggle('erreur', !!f);
 if (f) { t.textContent = f === E.nom ? 'Indiquez votre prénom et votre nom.' : f === E.tel ? 'Indiquez un téléphone complet.' : 'Cochez la case d’accord pour préparer le mail.'; son('oups'); f.focus(); return; }
 t.textContent = 'Votre messagerie s’ouvre. Il ne reste qu’à appuyer sur Envoyer.'; son('bravo');
-location.href = 'mailto:' + m.dataset.mail + '?subject=' + encodeURIComponent('Demande de rappel') + '&body=' + encodeURIComponent('Bonjour,\r\nPouvez-vous me rappeler, s’il vous plaît ?\r\n\r\nNom : ' + n + '\r\nTéléphone : ' + l + (q ? '\r\nQuand rappeler : ' + q : '') + '\r\n\r\nMerci.'); });
+location.href = 'mailto:' + m.dataset.mail + '?subject=' + encodeURIComponent('Demande de rappel') + '&body=' + encodeURIComponent('Bonjour,\r\n' + (m.dataset.relais === undefined ? 'Pouvez-vous me rappeler' : m.dataset.nom + ' peut-il me rappeler') + ', s’il vous plaît ?\r\n\r\nNom : ' + n + '\r\nTéléphone : ' + l + (q ? '\r\nQuand rappeler : ' + q : '') + '\r\n\r\nMerci.'); });
 });
 })();
