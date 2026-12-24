@@ -1,6 +1,6 @@
 /* Sons et retours tactiles. Les sons sont fabriqués par le navigateur, aucun fichier à charger. */
 (function () {
-var d = document, ctx, sortie, actif = true, b = d.querySelector('.son');
+var d = document, calme = matchMedia('(prefers-reduced-motion:reduce)').matches, ctx, sortie, actif = true, b = d.querySelector('.son');
 try { actif = localStorage.getItem('son') !== 'non'; } catch (e) {}
 function note(f, t, dur, vol, type, f2) {
 var o = ctx.createOscillator(), g = ctx.createGain(), n = ctx.currentTime + t;
@@ -9,7 +9,7 @@ g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n + 0
 o.connect(g); g.connect(sortie); o.start(n); o.stop(n + dur + 0.02);
 }
 var S = {
-touche: function () { note(700, 0, 0.085, 0.1, 'triangle', 460); note(1900, 0, 0.025, 0.045, 'triangle'); },
+touche: function () { note(415, 0, 0.13, 0.07, 'sine', 650); },
 choix: function () { note(587, 0, 0.09, 0.08); note(880, 0.055, 0.13, 0.07); },
 ouvre: function () { note(392, 0, 0.13, 0.07, 'sine', 620); },
 bulle1: function () { note(440, 0, 0.13, 0.07, 'sine', 700); },
@@ -27,11 +27,13 @@ window.dernierSon = n;
 function etat() { b.setAttribute('aria-pressed', actif); b.setAttribute('aria-label', actif ? 'Couper les sons' : 'Activer les sons'); b.title = b.getAttribute('aria-label'); }
 if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme'); actif = !actif; if (actif) son('choix'); etat(); try { localStorage.setItem('son', actif ? 'oui' : 'non'); } catch (e) {} }); }
 function quel(e) {
-var c = e.closest && e.closest('a,button,summary,.plan path[data-q],.accord'); if (!c || c.disabled) return '';
+var c = e.closest && e.closest('a,button,summary,select,.plan path[data-q],.accord,.puces label,.liste label'); if (!c || c.disabled) return '';
 if (c.matches('.son,.aide,[data-question],[type=submit],[data-muet]')) return '';
+if (c.matches('.tete>a')) return 'bulle1';
 if (c.matches('.tete nav>a')) return c.hash ? 'bulle2' : 'bulle1';
+if (c.matches('select')) return 'ouvre';
 if (c.matches('summary')) return c.parentNode.open ? 'ferme' : 'ouvre';
-if (c.matches('[data-q],.accord')) return 'choix';
+if (c.matches('[data-q],label')) return 'choix';
 return 'touche';
 }
 /* au relâchement du doigt, et seulement s'il n'a pas glissé : pas de son en faisant défiler la page */
@@ -39,10 +41,17 @@ var x, y, vu = 0;
 d.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; }, true);
 d.addEventListener('pointerup', function (e) { if (e.button || Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) return; var n = quel(e.target); if (n) { vu = Date.now(); son(n); } }, true);
 d.addEventListener('click', function (e) { if (Date.now() - vu < 600 || e.target.matches('input')) return; var n = quel(e.target); if (n) son(n); }, true);
-/* menu du haut : la bulle a le temps de sonner avant le changement de page */
-d.addEventListener('click', function (e) { var a = e.target.closest('.tete nav>a'); if (!a || !actif || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.pathname === location.pathname) return; e.preventDefault(); setTimeout(function () { location.href = a.href; }, 150); });
+d.addEventListener('change', function (e) { if (e.target.matches('select')) son('choix'); }, true);
+/* liens : le son a le temps de sortir avant le changement de page (le téléphone met un instant à démarrer l'audio) */
+d.addEventListener('click', function (e) {
+var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || !/^https?:$/.test(a.protocol)) return;
+var ici = a.origin === location.origin && a.pathname === location.pathname; if (ici && a.hash) return;
+if (ici) { e.preventDefault(); scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); return; }
+if (!actif || !ctx) return;
+e.preventDefault(); var t0 = Date.now(), parti = 0;
+(function attend() { var t = Date.now(); if (!parti && ctx.state === 'running') parti = t; if (parti && t - parti >= 130 || t - t0 >= 330) location.href = a.href; else setTimeout(attend, 15); })();
+});
 /* chiffres qui comptent, titres soulignés, mascotte */
-var calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if ('IntersectionObserver' in window && !calme) {
 var v = new IntersectionObserver(function (r) { r.forEach(function (i) { if (!i.isIntersecting) return; v.unobserve(i.target); i.target.classList.add('vue');
 [].forEach.call(i.target.querySelectorAll('[data-compte]'), function (s) { var n = +s.dataset.compte, t0 = 0; requestAnimationFrame(function pas(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 900); s.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); }); });
