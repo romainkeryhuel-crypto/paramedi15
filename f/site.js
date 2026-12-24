@@ -26,7 +26,7 @@ function etat() { b.setAttribute('aria-pressed', actif); b.setAttribute('aria-la
 if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme'); actif = !actif; if (actif) son('choix'); etat(); try { localStorage.setItem('son', actif ? 'oui' : 'non'); } catch (e) {} }); }
 function quel(e) {
 var c = e.closest && e.closest('a,button,summary,.plan path[data-q],.accord'); if (!c || c.disabled) return '';
-if (c.matches('.son,.aide,[type=submit],[data-muet]')) return '';
+if (c.matches('.son,.aide,[data-question],[type=submit],[data-muet]')) return '';
 if (c.matches('summary')) return c.parentNode.open ? 'ferme' : 'ouvre';
 if (c.matches('[data-q],.accord')) return 'choix';
 return 'touche';
@@ -36,6 +36,15 @@ var x, y, vu = 0;
 d.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; }, true);
 d.addEventListener('pointerup', function (e) { if (e.button || Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) return; var n = quel(e.target); if (n) { vu = Date.now(); son(n); } }, true);
 d.addEventListener('click', function (e) { if (Date.now() - vu < 600 || e.target.matches('input')) return; var n = quel(e.target); if (n) son(n); }, true);
+/* chiffres qui comptent, titres soulignés, mascotte */
+var calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+if ('IntersectionObserver' in window && !calme) {
+var v = new IntersectionObserver(function (r) { r.forEach(function (i) { if (!i.isIntersecting) return; v.unobserve(i.target); i.target.classList.add('vue');
+[].forEach.call(i.target.querySelectorAll('[data-compte]'), function (s) { var n = +s.dataset.compte, t0 = 0; requestAnimationFrame(function pas(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 900); s.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); }); });
+if (i.target.classList.contains('bulles') && innerWidth < 700) setTimeout(function () { i.target.scrollTo({ left: 90, behavior: 'smooth' }); setTimeout(function () { if (i.target.scrollLeft < 140) i.target.scrollTo({ left: 0, behavior: 'smooth' }); }, 700); }, 500); }); }, { threshold: 0.35 });
+[].forEach.call(d.querySelectorAll('.zone-m,.bulles,h2 mark'), function (e) { e.classList.add('anime'); v.observe(e); });
+var m = d.querySelector('.mascotte'); if (m) { m.style.pointerEvents = 'auto'; m.addEventListener('click', function () { m.classList.remove('coucou'); void m.getBoundingClientRect(); m.classList.add('coucou'); son('recu'); }); }
+}
 /* apparition douce des blocs au défilement */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
 var l = [].slice.call(d.querySelectorAll('.actu,.carte,.fiche,.besoins li,.photo,.article,.faits div')).filter(function (e) { return e.getBoundingClientRect().top > innerHeight; });
@@ -59,7 +68,7 @@ q16: ['Nous passons dans une partie du 16e. Appelez-nous ou écrivez-nous avec v
 loin: ['Nous nous déplaçons seulement dans le 15e et dans une partie du 16e. L’annuaire de l’Assurance maladie vous aidera à trouver un infirmier près de chez vous.', [['Ouvrir l’annuaire santé', 'https://annuairesante.ameli.fr/']], [debut]],
 horaires: ['Les infirmiers passent 7 jours sur 7, à domicile ou au cabinet sur rendez-vous. Pour les autres professionnels, tout est sur leur page.', [], [infi, pro, debut]],
 ordo: ['Oui, pour que la plupart des soins infirmiers soient remboursés. À partir du 1er janvier 2027, le pansement d’une plaie non chirurgicale sera remboursé sans ordonnance.', [], [infi, ['Combien ça coûte ?', 'prix'], debut]],
-prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %.', [['Source : Santé.fr', 'https://www.sante.fr/node/8753679']], [infi, debut]],
+prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %.', [['Source : Santé.fr', 'https://www.sante.fr/node/8753679']], [infi, debut]],
 prep: ['L’ordonnance, la carte Vitale, l’attestation de mutuelle et, si vous en avez un, le compte rendu d’hospitalisation.', [], [infi, debut]],
 venir: ['10-12 villa Thoreton, 75015 Paris, au rez-de-chaussée avec une rampe. Métro Lourmel, ligne 8, à 4 minutes à pied.', [['Ouvrir l’itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=12+villa+Thoreton+75015+Paris']], [debut]],
 metiers: ['Qui souhaitez-vous voir ?', [], [['Neuropsychologue', 'neuro'], ['Sage-femme', 'sage'], ['Ostéopathe', 'osteo'], ['Orthophoniste', 'ortho'], infi]],
@@ -86,7 +95,7 @@ c = $('div', 'choix'); N[n][2].forEach(function (x) { var b = $('button', '', x[
 fil.scrollTop = r.offsetTop - fil.offsetTop - 60;
 }, moi ? 420 : 0);
 }
-btn.onclick = function () { son('ouvre');
+btn.onclick = function (ev) { son('ouvre');
 if (!box) {
 box = $('section', 'bot'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Assistant Paramédi15');
 var h = $('header'), x = $('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer l’assistant'); x.dataset.muet = ''; x.onclick = fermer; h.appendChild($('h2', '', 'Une question ?')); h.appendChild(x);
@@ -95,6 +104,7 @@ var f = $('form'), i = $('input'), s = $('button', '', 'Envoyer'); i.setAttribut
 f.onsubmit = function (e) { e.preventDefault(); var t = i.value.trim(); if (!t) return son('oups'); son('touche'); i.value = ''; var k = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), m = R.filter(function (r) { return r[0].test(k); })[0]; va(m ? m[1] : 'rien', t); };
 [h, $('p', '', 'Réponses automatiques. N’écrivez rien de médical ici. En cas d’urgence, appelez le 15.'), fil, f].forEach(function (e) { box.appendChild(e); }); d.body.appendChild(box); va('debut');
 }
-box.hidden = false; btn.hidden = true; box.querySelector('input').focus({ preventScroll: true });
+box.hidden = false; btn.hidden = true; if (ev === 'bulle') return; box.querySelector('input').focus({ preventScroll: true });
 };
+d.addEventListener('click', function (e) { var b = e.target.closest('[data-question]'); if (!b) return; btn.onclick('bulle'); va(b.dataset.question, b.textContent.trim()); box.querySelector('header button').focus({ preventScroll: true }); });
 })();
