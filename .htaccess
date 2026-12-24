@@ -1,0 +1,14 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://paramedi15.fr%{REQUEST_URI} [L,R=301]
+RedirectMatch 404 /\.git
+ErrorDocument 404 /404.html
+Options -Indexes
+AddType font/woff2 .woff2
+AddType image/webp .webp
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self' mailto:; frame-ancestors 'self'"
+</IfModule>

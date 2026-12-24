@@ -1,0 +1,100 @@
+/* Sons et retours tactiles. Les sons sont fabriqués par le navigateur, aucun fichier à charger. */
+(function () {
+var d = document, ctx, actif = true, b = d.querySelector('.son');
+try { actif = localStorage.getItem('son') !== 'non'; } catch (e) {}
+function note(f, t, dur, vol, type, f2) {
+var o = ctx.createOscillator(), g = ctx.createGain(), n = ctx.currentTime + t;
+o.type = type || 'sine'; o.frequency.setValueAtTime(f, n); if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + dur);
+g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+o.connect(g); g.connect(ctx.destination); o.start(n); o.stop(n + dur + 0.02);
+}
+var S = {
+touche: function () { note(520, 0, 0.07, 0.09, 'sine', 340); note(1500, 0, 0.018, 0.02, 'triangle'); },
+choix: function () { note(587, 0, 0.09, 0.08); note(880, 0.055, 0.13, 0.07); },
+ouvre: function () { note(392, 0, 0.13, 0.07, 'sine', 620); },
+ferme: function () { note(560, 0, 0.12, 0.06, 'sine', 350); },
+recu: function () { note(740, 0, 0.09, 0.045); note(988, 0.06, 0.12, 0.04); },
+bravo: function () { note(523, 0, 0.16, 0.07); note(659, 0.09, 0.16, 0.07); note(784, 0.18, 0.32, 0.08); },
+oups: function () { note(262, 0, 0.12, 0.08, 'triangle'); note(220, 0.1, 0.18, 0.08, 'triangle'); }
+};
+window.son = function (n) {
+if (!actif) return;
+try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); S[n](); if (n !== 'recu' && navigator.vibrate) navigator.vibrate(n === 'oups' ? [12, 50, 12] : 8); } catch (e) {}
+window.dernierSon = n;
+};
+function etat() { b.setAttribute('aria-pressed', actif); b.setAttribute('aria-label', actif ? 'Couper les sons' : 'Activer les sons'); b.title = b.getAttribute('aria-label'); }
+if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme'); actif = !actif; if (actif) son('choix'); etat(); try { localStorage.setItem('son', actif ? 'oui' : 'non'); } catch (e) {} }); }
+function quel(e) {
+var c = e.closest && e.closest('a,button,summary,.plan path[data-q],.accord'); if (!c || c.disabled) return '';
+if (c.matches('.son,.aide,[type=submit],[data-muet]')) return '';
+if (c.matches('summary')) return c.parentNode.open ? 'ferme' : 'ouvre';
+if (c.matches('[data-q],.accord')) return 'choix';
+return 'touche';
+}
+/* au relâchement du doigt, et seulement s'il n'a pas glissé : pas de son en faisant défiler la page */
+var x, y, vu = 0;
+d.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; }, true);
+d.addEventListener('pointerup', function (e) { if (e.button || Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) return; var n = quel(e.target); if (n) { vu = Date.now(); son(n); } }, true);
+d.addEventListener('click', function (e) { if (Date.now() - vu < 600 || e.target.matches('input')) return; var n = quel(e.target); if (n) son(n); }, true);
+/* apparition douce des blocs au défilement */
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+var l = [].slice.call(d.querySelectorAll('.actu,.carte,.fiche,.besoins li,.photo,.article,.faits div')).filter(function (e) { return e.getBoundingClientRect().top > innerHeight; });
+var o = new IntersectionObserver(function (r) { r.forEach(function (i) { if (i.isIntersecting) { i.target.classList.remove('attend'); o.unobserve(i.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+l.forEach(function (e) { e.classList.add('attend'); o.observe(e); });
+addEventListener('beforeprint', function () { l.forEach(function (e) { e.classList.remove('attend'); }); });
+}
+})();
+(function () {
+var TEL = '06 65 94 24 20', d = document, $ = function (t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+var menu = d.querySelector('.menu');
+d.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (menu.open) { menu.open = false; menu.firstElementChild.focus(); } else if (box && !box.hidden) fermer(); } });
+var infi = ['Un soin infirmier', 'soin'], pro = ['Un autre professionnel', 'metiers'], debut = ['Autre question', 'debut'];
+var tel = ['Appeler le ' + TEL, 'tel:+33665942420'], mail = ['Écrire au mail de garde', '/infirmiers/#message'];
+var N = {
+debut: ['Bonjour, que cherchez-vous ?', [], [infi, pro, ['Vos horaires', 'horaires'], ['Faut-il une ordonnance ?', 'ordo'], ['Combien ça coûte ?', 'prix'], ['Quoi préparer ?', 'prep'], ['Venir au cabinet', 'venir']]],
+soin: ['Où habitez-vous ?', [], [['Dans le 15e', 'q15'], ['Dans le 16e', 'q16'], ['Ailleurs', 'loin']]],
+q15: ['Nos infirmiers passent dans tout le 15e, 7 jours sur 7. Appelez-nous, ou laissez vos coordonnées par mail pour être rappelé.', [tel, mail], [['Faut-il une ordonnance ?', 'ordo'], debut]],
+q16: ['Nous passons dans une partie du 16e. Appelez-nous ou écrivez-nous avec votre adresse : nous vous dirons si nous pouvons venir.', [tel, mail], [debut]],
+loin: ['Nous nous déplaçons seulement dans le 15e et dans une partie du 16e. L’annuaire de l’Assurance maladie vous aidera à trouver un infirmier près de chez vous.', [['Ouvrir l’annuaire santé', 'https://annuairesante.ameli.fr/']], [debut]],
+horaires: ['Les infirmiers passent 7 jours sur 7, à domicile ou au cabinet sur rendez-vous. Pour les autres professionnels, tout est sur leur page.', [], [infi, pro, debut]],
+ordo: ['Oui, pour que la plupart des soins infirmiers soient remboursés. À partir du 1er janvier 2027, le pansement d’une plaie non chirurgicale sera remboursé sans ordonnance.', [], [infi, ['Combien ça coûte ?', 'prix'], debut]],
+prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %.', [['Source : Santé.fr', 'https://www.sante.fr/node/8753679']], [infi, debut]],
+prep: ['L’ordonnance, la carte Vitale, l’attestation de mutuelle et, si vous en avez un, le compte rendu d’hospitalisation.', [], [infi, debut]],
+venir: ['10-12 villa Thoreton, 75015 Paris, au rez-de-chaussée avec une rampe. Métro Lourmel, ligne 8, à 4 minutes à pied.', [['Ouvrir l’itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=12+villa+Thoreton+75015+Paris']], [debut]],
+metiers: ['Qui souhaitez-vous voir ?', [], [['Neuropsychologue', 'neuro'], ['Sage-femme', 'sage'], ['Ostéopathe', 'osteo'], ['Orthophoniste', 'ortho'], infi]],
+neuro: ['Mélissa Dailly, psychologue TCC et neuropsychologue, reçoit à partir de 8 ans.', [['Voir sa page', '/neuropsychologue/']], [debut]],
+sage: ['Lorinda Tann, sage-femme conventionnée, assure le suivi de grossesse et le suivi gynécologique.', [['Voir sa page', '/sage-femme/']], [debut]],
+osteo: ['Yanis Hannouche, ostéopathe, reçoit du nourrisson à la personne âgée.', [['Voir sa page', '/osteopathe/']], [debut]],
+ortho: ['Une orthophoniste s’installe au cabinet en janvier 2027.', [['Voir la page', '/orthophoniste/']], [debut]],
+actu: ['La vie du cabinet et ce qui change dans la profession sont dans nos actualités.', [['Lire les actualités', '/actualites/']], [debut]],
+urgence: ['Si c’est une urgence, n’attendez pas de réponse ici : appelez le 15, ou le 112. Par SMS, pour les personnes sourdes ou malentendantes : 114.', [['Appeler le 15', 'tel:15']], [debut]],
+crise: ['Vous comptez, et vous pouvez en parler maintenant. Le 3114 répond jour et nuit, gratuitement. En danger immédiat, appelez le 15.', [['Appeler le 3114', 'tel:3114'], ['Appeler le 15', 'tel:15']], [debut]],
+rien: ['Je ne connais pas la réponse, mais un infirmier peut vous la donner. Appelez-nous, ou écrivez au mail de garde.', [tel, mail], [pro, debut]]
+};
+var R = [[/suicid|me tuer|en finir|envie de mourir|plus envie de vivre/, 'crise'], [/urgen|malaise|respire|etouff|poitrine|inconscient|hemorrag|saigne beaucoup|avc|paralys/, 'urgence'], [/psychiatre/, 'rien'], [/ordonnance|prescription/, 'ordo'], [/prix|tarif|cout|combien|rembours|payer/, 'prix'], [/preparer|apporter|premier (soin|passage)|vitale|mutuelle/, 'prep'], [/sage.?femme|grossesse|enceinte|gyneco|accouch|maternite|allait/, 'sage'], [/psy(?!chiatr)|tdah|anxi|depress|autis/, 'neuro'], [/osteo|mal (au|de) dos|lombalg/, 'osteo'], [/orthophon|langage|begai|dyslex/, 'ortho'], [/actualit|news|nouvelle|evenement/, 'actu'], [/sang|pansement|plaie|escarre|cicatri|injection|piqure|perf|vaccin|pilulier|medicament|diabet|insulin|toilette|sonde|stomie|palliati|psychiatr/, 'soin'], [/heure|horaire|ouvert|dimanche|week|ferie/, 'horaires'], [/adresse|metro|venir|bus|parking|fauteuil|situe/, 'venir'], [/soin|infirm|domicile/, 'soin'], [/bonjour|bonsoir|salut/, 'debut']];
+var btn = $('button', 'aide', 'Une question ?'), box, fil, minute;
+btn.type = 'button'; d.body.appendChild(btn);
+function fermer() { son('ferme'); box.hidden = true; btn.hidden = false; btn.focus(); }
+function va(n, moi) {
+var c = fil.querySelector('.choix'); if (c) c.remove();
+if (moi) fil.appendChild($('p', 'moi', moi));
+var at = $('div', 'lui points'); at.setAttribute('aria-hidden', 'true'); at.innerHTML = '<i></i><i></i><i></i>'; if (moi) { fil.appendChild(at); fil.scrollTop = fil.scrollHeight; }
+clearTimeout(minute); minute = setTimeout(function () { var vieux = fil.querySelectorAll('.points'); for (var i = 0; i < vieux.length; i++) vieux[i].remove(); if (moi && n !== 'crise' && n !== 'urgence') son('recu');
+var r = $('div', 'lui', N[n][0]); N[n][1].forEach(function (l) { var a = $('a', '', l[0]); a.href = l[1]; if (l[1].indexOf('/infirmiers/') === 0) a.addEventListener('click', fermer); r.appendChild(a); }); fil.appendChild(r);
+c = $('div', 'choix'); N[n][2].forEach(function (x) { var b = $('button', '', x[0]); b.type = 'button'; b.onclick = function () { va(x[1], x[0]); }; c.appendChild(b); }); fil.appendChild(c);
+fil.scrollTop = r.offsetTop - fil.offsetTop - 60;
+}, moi ? 420 : 0);
+}
+btn.onclick = function () { son('ouvre');
+if (!box) {
+box = $('section', 'bot'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Assistant Paramédi15');
+var h = $('header'), x = $('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer l’assistant'); x.dataset.muet = ''; x.onclick = fermer; h.appendChild($('h2', '', 'Une question ?')); h.appendChild(x);
+fil = $('div', 'fil'); fil.setAttribute('aria-live', 'polite');
+var f = $('form'), i = $('input'), s = $('button', '', 'Envoyer'); i.setAttribute('aria-label', 'Votre question'); i.placeholder = 'Votre question'; i.maxLength = 160; f.appendChild(i); f.appendChild(s);
+f.onsubmit = function (e) { e.preventDefault(); var t = i.value.trim(); if (!t) return son('oups'); son('touche'); i.value = ''; var k = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), m = R.filter(function (r) { return r[0].test(k); })[0]; va(m ? m[1] : 'rien', t); };
+[h, $('p', '', 'Réponses automatiques. N’écrivez rien de médical ici. En cas d’urgence, appelez le 15.'), fil, f].forEach(function (e) { box.appendChild(e); }); d.body.appendChild(box); va('debut');
+}
+box.hidden = false; btn.hidden = true; box.querySelector('input').focus({ preventScroll: true });
+};
+})();
