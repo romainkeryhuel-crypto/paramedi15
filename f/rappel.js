@@ -14,7 +14,7 @@ d.addEventListener('click', function (e) { var a = e.target.closest('a[href$="#m
 if (vole && location.hash === '#message') vole.open = true;
 f.addEventListener('submit', function (e) {
 e.preventDefault(); var v = function (n) { return f.elements[n].value.trim(); }, m = [], p = f.elements.qui.value === 'proche', L = function (t, x) { return x ? t + ' : ' + x + '\n' : ''; };
-[['prenom', 'le prénom'], ['nom', 'le nom'], ['tel', 'le téléphone'], ['quartier', 'le quartier']].forEach(function (x) { if (!v(x[0])) m.push(x); }); if (p && !v('cnom')) m.push(['cnom', 'votre nom']);
+[['prenom', 'le prénom'], ['nom', 'le nom'], ['tel', 'le téléphone'], ['quartier', 'le quartier'], ['adresse', 'l’adresse']].forEach(function (x) { if (!v(x[0])) m.push(x); }); if (p && !v('cnom')) m.push(['cnom', 'votre nom']);
 if (v('tel') && v('tel').replace(/\D/g, '').length < 9) m.push(['tel', 'un téléphone complet']);
 sec.hidden = true; [].forEach.call(f.querySelectorAll('.manque'), function (x) { x.classList.remove('manque'); });
 st.classList.toggle('erreur', !!m.length || !f.elements.ok.checked);
