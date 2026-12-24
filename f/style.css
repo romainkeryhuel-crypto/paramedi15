@@ -107,7 +107,13 @@ body:has(#moi) .aide{display:none}
 .pan .qst+.puces{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:560px}.parcours .qst+.puces label{display:flex;width:100%;box-sizing:border-box;min-height:52px;padding:8px 18px;border-radius:16px;font-size:16px;font-weight:600}body:has(.rappel[open]) .aide{visibility:hidden}
 .utiles li{display:flex;align-items:center}.utiles li>a:first-child{flex:1;min-width:0}.menu li a.vite{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 14px 0 0;padding:0;border-radius:50%;background:#E3EFF4}.menu li a.vite:hover,.menu li a.vite:active{padding:0;background:#236889}.vite svg{width:22px;height:22px;fill:none;stroke:#236889;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.vite:hover svg,.vite:active svg{stroke:#fff}.utiles li:first-child .vite{background:#A03015}.utiles li:first-child .vite svg{stroke:#fff}.utiles ul{width:340px}.orga .btns{margin-top:20px}.orga:target{outline:3px solid #F0C94F;outline-offset:3px}#labos{scroll-margin-top:110px}
 @media(min-width:1000px){#numeros .orgas{display:block;columns:2;column-gap:24px}#numeros .orga{break-inside:avoid;margin:0 0 26px}}
-.menu summary,.tete nav>a{background:none!important;box-shadow:none!important;color:#236889!important;padding:0 2px!important;border-radius:0!important;min-height:44px;display:flex;align-items:center;text-decoration:none;border-bottom:4px solid transparent;border-top:4px solid transparent}
-.menu summary::after{border-color:#236889!important}
-.menu summary:hover,.tete nav>a:hover{transform:none!important}
-.menu[open] summary,.tete nav [aria-current],.tete nav .ici summary{border-bottom-color:#F0C94F}
+/* menu du haut : quatre touches identiques ; la page ouverte reste enfoncée, en jaune */
+.tete nav{gap:10px}.menu summary,.tete nav>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px!important;border-radius:14px!important;background:#EAF3F7!important;color:#236889!important;box-shadow:0 5px 0 #B5CEDA!important;text-decoration:none;transition:transform .16s var(--r),box-shadow .12s,background .16s,color .16s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.menu summary::after{border-color:currentColor!important}
+@media(hover:hover){.menu summary:hover,.tete nav>a:hover{transform:translateY(-2px);box-shadow:0 7px 0 #B5CEDA!important}}
+.tete nav .ici summary,.tete nav>a[aria-current]{background:#F0C94F!important;color:#16323F!important;transform:translateY(3px);box-shadow:0 2px 0 #C39A23!important}
+.tete nav:has(.menu[open]) .menu:not([open]) summary,.tete nav:has(.menu[open])>a{background:#EAF3F7!important;color:#236889!important;transform:none;box-shadow:0 5px 0 #B5CEDA!important}
+.tete nav .menu[open] summary{background:#F0C94F!important;color:#16323F!important;transform:translateY(3px);box-shadow:0 2px 0 #C39A23!important}
+.tete nav .menu summary:active,.tete nav>a:active{transform:translateY(5px)!important;box-shadow:0 0 0 #B5CEDA!important;transition-duration:.04s}
+@media(max-width:640px){.tete nav{gap:6px!important;margin:0 -8px 6px;min-width:calc(100% + 16px)}.tete nav>*{flex:1 1 auto}.menu summary,.tete nav>a{padding:0 7px!important;font-size:15px;gap:6px}.menu ul{left:8px;right:8px;top:60px}}
+@media(max-width:374px){.tete nav{gap:4px!important}.menu summary,.tete nav>a{padding:0 4px!important;font-size:13px;gap:5px}}
