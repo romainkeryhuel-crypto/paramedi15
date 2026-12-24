@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre présentation pour le site, Paramédi15</title>
+<meta name="description" content="Formulaire de présentation des professionnels du cabinet.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Paramédi15">
+<meta property="og:title" content="Votre présentation pour le site, Paramédi15"><meta property="og:description" content="Formulaire de présentation des professionnels du cabinet."><meta property="og:url" content="https://paramedi15.fr/presentation/"><meta property="og:image" content="https://paramedi15.fr/f/partage.jpg">
+<meta name="theme-color" content="#236889">
+<link rel="icon" href="/f/icone.svg" type="image/svg+xml">
+<link rel="preload" href="/f/q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/f/style.css?v=2f739895">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="l tete">
+<a href="/"><img src="/f/logo.webp" width="190" height="56" alt="Paramédi15, accueil"></a>
+<nav aria-label="Menu principal">
+<details class="menu"><summary>Nos spécialités</summary><ul><li><a href="/neuropsychologue/"><b>Neuropsychologue</b><span>Mélissa Dailly</span></a></li><li><a href="/sage-femme/"><b>Sage-femme</b><span>Lorinda Tann</span></a></li><li><a href="/osteopathe/"><b>Ostéopathe</b><span>Yanis Hannouche</span></a></li><li><a href="/orthophoniste/"><b>Orthophoniste</b><span>À partir de janvier 2027</span></a></li><li><a href="/infirmiers/"><b>Infirmiers</b><span>À domicile, 15e et 16e</span></a></li></ul></details>
+<a href="/actualites/">Actualités</a>
+<a href="/#acces"><span class="long">Venir au cabinet</span><span class="court">Accès</span></a>
+</nav>
+<button type="button" class="son" aria-pressed="true" aria-label="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</header>
+<main id="contenu">
+<section class="hero"><div class="l"><h1>Présentez-vous en cinq minutes</h1><p>Quelques mots de vous, et votre carte se dessine sous vos yeux. Remplissez seulement ce que vous voulez montrer.</p></div></section>
+<div class="l bloc"><div class="moi"><form id="moi" novalidate>
+<fieldset style="margin-top:0"><legend>Vous</legend><div class="champs"><label>Prénom et nom<input name="nom" autocomplete="name"></label>
+<label>Métier<select name="metier"><option value="">Choisir</option><option>Infirmière</option><option>Infirmier</option><option>Neuropsychologue</option><option>Sage-femme</option><option>Ostéopathe</option><option>Orthophoniste</option></select></label>
+<label>Votre photo<span class="ex">Un portrait simple et lumineux. Elle reste sur votre téléphone, vous la joindrez au mail.</span><input type="file" id="photo" accept="image/*"></label><p class="note" id="photo-dit" role="status" style="margin:0"></p></div></fieldset>
+<fieldset><legend>Avec vos mots</legend><div class="champs">
+<label><span class="reste">0 / 110</span>Une phrase qui vous ressemble<span class="ex">Par exemple : Prendre le temps, même quand on n’en a pas.</span><textarea name="phrase" rows="3" maxlength="110"></textarea></label>
+<label><span class="reste">0 / 220</span>Ce que vous aimez dans votre métier<span class="ex">Par exemple : Entrer chez les gens, les connaître, les voir aller mieux.</span><textarea name="aime" rows="3" maxlength="220"></textarea></label>
+<label><span class="reste">0 / 220</span>Votre parcours<span class="ex">Par exemple : Dix ans à l’hôpital en cardiologie, en libéral depuis 2020.</span><textarea name="parcours" rows="3" maxlength="220"></textarea></label>
+<label>Langues parlées<input name="langues" type="text"></label>
+<label><span class="reste">0 / 110</span>Une petite chose sur vous, en dehors du travail<span class="ex">Par exemple : Toujours partante pour une randonnée.</span><textarea name="loisir" rows="3" maxlength="110"></textarea></label></div>
+<p class="note">Restez simple : pas d’avis de patients, ni de comparaison avec d’autres soignants.</p></fieldset>
+<fieldset id="cote-inf" hidden><legend>Vos tournées</legend><div class="champs"><label>Horaires et jours<input name="horaires" type="text"></label></div><p>Vos quartiers<span class="ex">Ils s’ajoutent à ceux de votre binôme.</span></p><div class="puces"><label><input type="checkbox" name="q" value="Georges Brassens">Georges Brassens</label><label><input type="checkbox" name="q" value="Vaugirard - Parc des expositions">Vaugirard - Parc des expositions</label><label><input type="checkbox" name="q" value="Saint-Lambert">Saint-Lambert</label><label><input type="checkbox" name="q" value="Alleray - Procession">Alleray - Procession</label><label><input type="checkbox" name="q" value="Pasteur - Montparnasse">Pasteur - Montparnasse</label><label><input type="checkbox" name="q" value="Cambronne - Garibaldi">Cambronne - Garibaldi</label><label><input type="checkbox" name="q" value="Dupleix - La Motte-Picquet">Dupleix - La Motte-Picquet</label><label><input type="checkbox" name="q" value="Violet - Commerce">Violet - Commerce</label><label><input type="checkbox" name="q" value="Emeriau - Zola">Emeriau - Zola</label><label><input type="checkbox" name="q" value="Citroën - Boucicaut">Citroën - Boucicaut</label><label><input type="checkbox" name="q" value="Auteuil Sud">Auteuil Sud</label><label><input type="checkbox" name="q" value="Auteuil Nord">Auteuil Nord</label><label><input type="checkbox" name="q" value="Muette Sud">Muette Sud</label><label><input type="checkbox" name="q" value="Muette Nord">Muette Nord</label><label><input type="checkbox" name="q" value="Dauphine">Dauphine</label><label><input type="checkbox" name="q" value="Chaillot">Chaillot</label></div><p style="font-weight:600">Vos soins</p><div class="puces"><label><input type="checkbox" name="s" value="Prises de sang">Prises de sang</label><label><input type="checkbox" name="s" value="Pansements">Pansements</label><label><input type="checkbox" name="s" value="Injections">Injections</label><label><input type="checkbox" name="s" value="Perfusions">Perfusions</label><label><input type="checkbox" name="s" value="Vaccins">Vaccins</label><label><input type="checkbox" name="s" value="Piluliers et traitements">Piluliers et traitements</label><label><input type="checkbox" name="s" value="Diabète et insuline">Diabète et insuline</label><label><input type="checkbox" name="s" value="Aide à la toilette">Aide à la toilette</label><label><input type="checkbox" name="s" value="Sondes urinaires">Sondes urinaires</label><label><input type="checkbox" name="s" value="Stomies">Stomies</label><label><input type="checkbox" name="s" value="Soins palliatifs">Soins palliatifs</label><label><input type="checkbox" name="s" value="Suivi psychiatrique">Suivi psychiatrique</label></div></fieldset>
+<fieldset id="cote-pro" hidden><legend>Vos consultations</legend><div class="champs"><label>Jours de consultation<input name="jours" type="text"></label><label>Pour qui<input name="public" type="text"></label><label>Prise de rendez-vous, site, réseaux<input name="liens" type="text"></label></div></fieldset>
+<fieldset><legend>Vos contacts</legend><p class="note">Seulement ce que les patients peuvent voir. Laissez vide pour garder ce qui est déjà connu du cabinet.</p><div class="champs"><label>Téléphone à afficher<input name="tel" type="tel"></label><label>Mail à afficher<input name="mail" type="email"></label></div></fieldset>
+<label class="accord"><input type="checkbox" name="ok"><span>J’accepte que ces informations, et la photo que je joins, soient affichées sur paramedi15.fr. Je peux les faire changer ou retirer quand je veux.</span></label>
+<button class="b p" type="submit">Envoyer ma présentation</button><p role="status" id="statut"></p>
+<div id="secours" hidden><p>Votre messagerie ne s’est pas ouverte ? Copiez ce texte et envoyez-le à <strong>infirmiersparamedi15@gmail.com</strong>.</p><pre id="texte"></pre><button type="button" class="b" id="copier">Copier le texte</button></div>
+<p class="note">Rien n’est enregistré sur le site : tout part dans un mail que vous envoyez vous-même.</p></form>
+<aside class="apercu"><p>Votre carte</p><div class="portrait" id="carte"><div class="haut"><img id="c-photo" alt="" hidden><svg id="c-avatar" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#F0C94F"/><path d="M14 120c2-24 20-34 46-34s44 10 46 34z" fill="#236889"/><path d="M34 50c0-20 11-30 26-30s26 10 26 30c0 19-12 32-26 32S34 69 34 50z" fill="#fff"/><path d="M33 40l5-22c14-6 30-6 44 0l5 22c-17-6-37-6-54 0z" fill="#236889"/><path d="M57 18h6v5h5v5h-5v5h-6v-5h-5v-5h5z" fill="#fff"/></svg><div><h2 id="c-nom"></h2><p id="c-metier"></p></div></div><blockquote id="c-phrase"></blockquote><div class="bas"><p id="c-aime"></p><p id="c-parcours"></p><p id="c-plus"></p></div></div></aside></div></div>
+</main>
+<footer><div class="l">
+<img src="/f/logo-blanc.webp" width="180" height="53" alt="Paramédi15" loading="lazy">
+<p>10-12 villa Thoreton, 75015 Paris. Chaque professionnel exerce de façon indépendante. En cas d’urgence, appelez le 15.</p>
+<a href="https://www.linkedin.com/company/paramedi15">LinkedIn</a>
+<a href="/mentions-legales/">Mentions légales</a>
+</div></footer>
+<script src="/f/site.js?v=2f739895" defer></script><script src="/f/presentation.js?v=68ad7d45" defer></script>
+</body>
+</html>
