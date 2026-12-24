@@ -34,5 +34,6 @@ d.getElementById('partage').hidden = !peut; tele.classList.toggle('p', !peut); s
 }).catch(function () { st.className = 'erreur'; st.textContent = 'La fiche n’a pas pu être préparée. Vérifiez votre connexion et réessayez.'; son('oups'); });
 });
 d.getElementById('partage').addEventListener('click', function () { if (fichier) navigator.share({ files: [fichier] }).catch(function () {}); });
+d.getElementById('copie').addEventListener('click', function () { var b = this, dit = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copier l’adresse'; }, 2500); }; if (!navigator.clipboard) return dit('Copiez-la à la main'); navigator.clipboard.writeText(b.dataset.a).then(function () { dit('Adresse copiée'); }, function () { dit('Copiez-la à la main'); }); });
 d.getElementById('efface').addEventListener('click', function () { if (!confirm('Effacer toute la fiche ?')) return; f.reset(); date(); perime(); st.textContent = 'Tout est effacé.'; f.scrollIntoView(); });
 })();
