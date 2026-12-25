@@ -51,6 +51,11 @@ if (!actif || !ctx) return;
 e.preventDefault(); var t0 = Date.now(), parti = 0;
 (function attend() { var t = Date.now(); if (!parti && ctx.state === 'running') parti = t; if (parti && t - parti >= 130 || t - t0 >= 330) location.href = a.href; else setTimeout(attend, 15); })();
 });
+/* bouton pour remonter : il apparaît après un écran et demi */
+var haut = d.createElement('button'); haut.type = 'button'; haut.className = 'haut-page'; haut.setAttribute('aria-label', 'Remonter en haut de la page'); haut.title = 'Remonter en haut';
+haut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.500l6-6 6 6"/></svg>'; d.body.appendChild(haut);
+function voirHaut() { haut.classList.toggle('la', scrollY > innerHeight * 1.5); } addEventListener('scroll', voirHaut, { passive: true }); voirHaut();
+haut.addEventListener('click', function () { scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); var l = d.querySelector('.tete>a'); if (l) l.focus({ preventScroll: true }); });
 /* chiffres qui comptent, titres soulignés, mascotte */
 if ('IntersectionObserver' in window && !calme) {
 var v = new IntersectionObserver(function (r) { r.forEach(function (i) { if (!i.isIntersecting) return; v.unobserve(i.target); i.target.classList.add('vue');
