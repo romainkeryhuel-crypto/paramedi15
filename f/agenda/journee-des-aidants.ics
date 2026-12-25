@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Journée nationale des aidants
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:journee-des-aidants-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+TRANSP:TRANSPARENT
+SUMMARY:Journée nationale des aidants
+DESCRIPTION:Vous aidez un proche ? Le dispositif d’appui à la coordinat
+ ion peut vous orienter.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

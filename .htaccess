@@ -7,6 +7,7 @@ ErrorDocument 404 /404.html
 Options -Indexes
 AddType font/woff2 .woff2
 AddType image/webp .webp
+AddType "text/calendar; charset=utf-8" .ics
 AddType application/manifest+json .webmanifest
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"

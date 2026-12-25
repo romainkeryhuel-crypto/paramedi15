@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Journée internationale des infirmières
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:journee-des-infirmieres-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+TRANSP:TRANSPARENT
+SUMMARY:Journée internationale des infirmières
+DESCRIPTION:Un petit merci fait toujours plaisir.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

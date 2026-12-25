@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Inauguration des nouveaux locaux de la CPTS Paris 15
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:inauguration-cpts-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART:20270112T173000Z
+DTEND:20270112T193000Z
+SUMMARY:Inauguration des nouveaux locaux de la CPTS Paris 15
+LOCATION:219 rue de la Croix-Nivert\, 75015 Paris
+DESCRIPTION:La communauté professionnelle territoriale de santé ouvre se
+ s portes et partage la galette des rois avec les professionnels de santé
+  du 15e. À partir de 18h30.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

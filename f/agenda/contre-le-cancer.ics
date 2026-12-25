@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Journée mondiale contre le cancer
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:contre-le-cancer-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:Journée mondiale contre le cancer
+DESCRIPTION:L’occasion de vérifier ses dépistages avec son médecin ou
+  sa sage-femme.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

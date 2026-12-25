@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Salon des Seniors
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:salon-des-seniors-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:Salon des Seniors
+LOCATION:Paris Expo\, porte de Versailles\, pavillon 5.2
+DESCRIPTION:Santé\, droits\, loisirs : conférences et ateliers pour les 
+ plus de 50 ans\, de 10h à 18h.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

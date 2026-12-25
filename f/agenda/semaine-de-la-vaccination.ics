@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Semaine mondiale de la vaccination
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:semaine-de-la-vaccination-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270501
+TRANSP:TRANSPARENT
+SUMMARY:Semaine mondiale de la vaccination
+DESCRIPTION:Demandez à votre infirmier\, votre médecin ou votre pharmaci
+ en si vos vaccins sont à jour.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR

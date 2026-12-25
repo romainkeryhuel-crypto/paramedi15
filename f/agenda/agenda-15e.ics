@@ -1,0 +1,154 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paramedi15//Agenda du 15e//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Agenda du 15e\, Paramédi15
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:inauguration-cpts-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART:20270112T173000Z
+DTEND:20270112T193000Z
+SUMMARY:Inauguration des nouveaux locaux de la CPTS Paris 15
+LOCATION:219 rue de la Croix-Nivert\, 75015 Paris
+DESCRIPTION:La communauté professionnelle territoriale de santé ouvre se
+ s portes et partage la galette des rois avec les professionnels de santé
+  du 15e. À partir de 18h30.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:contre-le-cancer-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:Journée mondiale contre le cancer
+DESCRIPTION:L’occasion de vérifier ses dépistages avec son médecin ou
+  sa sage-femme.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:salon-agriculture-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:Salon de l’Agriculture
+LOCATION:Paris Expo\, porte de Versailles
+DESCRIPTION:Beaucoup de monde autour de la porte de Versailles : prévoyez
+  du temps pour circuler.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:mars-bleu-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270401
+TRANSP:TRANSPARENT
+SUMMARY:Mars bleu
+DESCRIPTION:Le mois du dépistage du cancer colorectal. De 50 à 74 ans\, 
+ le test se fait à la maison\, tous les deux ans.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:salon-des-seniors-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:Salon des Seniors
+LOCATION:Paris Expo\, porte de Versailles\, pavillon 5.2
+DESCRIPTION:Santé\, droits\, loisirs : conférences et ateliers pour les 
+ plus de 50 ans\, de 10h à 18h.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:journee-de-la-sante-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+TRANSP:TRANSPARENT
+SUMMARY:Journée mondiale de la santé
+DESCRIPTION:Un repère pour faire le point : médecin traitant\, vaccins\,
+  dépistages.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:semaine-de-la-vaccination-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270501
+TRANSP:TRANSPARENT
+SUMMARY:Semaine mondiale de la vaccination
+DESCRIPTION:Demandez à votre infirmier\, votre médecin ou votre pharmaci
+ en si vos vaccins sont à jour.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:journee-des-infirmieres-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+TRANSP:TRANSPARENT
+SUMMARY:Journée internationale des infirmières
+DESCRIPTION:Un petit merci fait toujours plaisir.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:don-de-sang-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+TRANSP:TRANSPARENT
+SUMMARY:Journée mondiale du don de sang
+DESCRIPTION:Les collectes et les rendez-vous sont sur le site de l’Étab
+ lissement français du sang.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:octobre-rose-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271101
+TRANSP:TRANSPARENT
+SUMMARY:Octobre rose
+DESCRIPTION:Le mois du dépistage du cancer du sein. De 50 à 74 ans\, une
+  mammographie est proposée tous les deux ans.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:sante-mentale-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271018
+TRANSP:TRANSPARENT
+SUMMARY:Semaines d’information sur la santé mentale
+DESCRIPTION:Rencontres et débats partout en France.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:journee-des-aidants-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+TRANSP:TRANSPARENT
+SUMMARY:Journée nationale des aidants
+DESCRIPTION:Vous aidez un proche ? Le dispositif d’appui à la coordinat
+ ion peut vous orienter.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:mois-sans-tabac-2027@paramedi15.fr
+DTSTAMP:20261225T200000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271201
+TRANSP:TRANSPARENT
+SUMMARY:Mois sans tabac
+DESCRIPTION:Un mois pour arrêter à plusieurs. Le 39 89 répond et accomp
+ agne gratuitement.
+URL:https://paramedi15.fr/agenda-paris-15/
+END:VEVENT
+END:VCALENDAR
