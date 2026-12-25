@@ -194,3 +194,8 @@ body:has(#moi) .aide{display:none}
 @media(max-width:640px){.hero.court .l{padding-top:24px;padding-bottom:28px}.hero.court .btns{margin-top:18px}.hero.court+.binomes{padding-top:32px}}
 .mat section{scroll-margin-top:150px}.mat h2{font-size:26px}.mat section>p{margin:8px 0 0}.mat small{font-size:15px;color:#46616D}.mat .seul{padding:13px 0}.mat strong{font-weight:600}.mat b{white-space:nowrap}
 .binomes .plan text{letter-spacing:-.3px}.znav b{text-wrap:balance}
+/* le nom du binôme est déjà au-dessus des fiches : ici, il n'est que lu par les lecteurs d'écran */
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.glisse .fiche{position:relative;flex:0 0 100%;scroll-snap-align:center}.glisse{gap:12px}.znav b{white-space:nowrap}
+@media(max-width:899px){.znav{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;border-radius:0}}
+.faqm{max-width:780px;margin-top:22px}.faqm div{padding:20px 0;border-top:1px solid #C9DCE5}.faqm h3{font-size:22px}.faqm p{margin:8px 0 0}#prestataires{scroll-margin-top:150px;padding-bottom:36px}.mat .note{margin-top:18px}
