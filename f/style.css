@@ -192,3 +192,5 @@ body:has(#moi) .aide{display:none}
 .mel{overflow-wrap:anywhere;font-size:15px}.melc{margin:0 0 14px!important;text-align:center}
 @media(max-width:640px){.pers .mel{font-size:13.5px;letter-spacing:-.1px}}
 @media(max-width:640px){.hero.court .l{padding-top:24px;padding-bottom:28px}.hero.court .btns{margin-top:18px}.hero.court+.binomes{padding-top:32px}}
+.mat section{scroll-margin-top:150px}.mat h2{font-size:26px}.mat section>p{margin:8px 0 0}.mat small{font-size:15px;color:#46616D}.mat .seul{padding:13px 0}.mat strong{font-weight:600}.mat b{white-space:nowrap}
+.binomes .plan text{letter-spacing:-.3px}.znav b{text-wrap:balance}
