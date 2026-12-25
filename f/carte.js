@@ -10,8 +10,9 @@ res.children[1].textContent = s ? 'Une partie de l’équipe passe dans le 16e. 
 Object.keys(I).forEach(function (k) { var b = I[k]; if (b.q.indexOf(id) < 0) return;
 var n = d.createElement('div'); n.className = 'mini'; var p = function (t, cl) { var x = d.createElement('p'); x.textContent = t; if (cl) x.className = cl; n.appendChild(x); };
 p(b.duo ? 'Binôme d’infirmiers' : 'Infirmier', 'ruban'); p(b.nom, 'qui'); p(b.h);
-b.gens.forEach(function (g) { var x = d.createElement('p'), a = d.createElement('a'); x.textContent = g.nom + ' : '; a.textContent = g.tel; a.href = 'tel:' + g.tel.replace(/ /g, ''); x.appendChild(a); if (g.sang) { var s = d.createElement('span'); s.className = 'sang'; s.innerHTML = '<svg class="goutte" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 5 7 8.600 7 12.300a7 7 0 0 1-14 0c0-3.700 3-7.300 7-12.300z" fill="#C8321E"/></svg>'; s.appendChild(d.createTextNode('Prises de sang' + (g.note ? ', ' + g.note.charAt(0).toLowerCase() + g.note.slice(1) : ''))); x.appendChild(s); } n.appendChild(x); });
+b.gens.forEach(function (g) { var x = d.createElement('p'), a = d.createElement('a'); x.textContent = g.nom + ' : '; a.textContent = g.tel; a.href = 'tel:' + g.tel.replace(/ /g, ''); x.appendChild(a); if (g.sang) { var s = d.createElement('span'); s.className = 'sang'; s.innerHTML = '<svg class="goutte" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c4 5 7 8.600 7 12.300a7 7 0 0 1-14 0c0-3.700 3-7.300 7-12.300z" fill="#6FBBD8"/></svg>'; s.appendChild(d.createTextNode('Prises de sang' + (g.note ? ', ' + g.note.charAt(0).toLowerCase() + g.note.slice(1) : ''))); x.appendChild(s); } n.appendChild(x); });
 var m = d.createElement('a'); m.href = '#message'; m.dataset.a = k; m.textContent = b.duo ? 'Être rappelé par le binôme' : 'Être rappelé'; n.appendChild(m); res.appendChild(n); });
 if (!e.dataset.n || innerWidth < 800) res.scrollIntoView({ block: 'nearest' });
 }); });
+var pq = new URLSearchParams(location.search).get('quartier'), bq = pq && q.filter(function (e) { return e.dataset.n && e.dataset.q === pq; })[0]; if (bq) bq.click();
 })();

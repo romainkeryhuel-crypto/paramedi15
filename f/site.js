@@ -80,13 +80,15 @@ l.forEach(function (e) { e.classList.add('attend'); o.observe(e); });
 addEventListener('beforeprint', function () { l.forEach(function (e) { e.classList.remove('attend'); }); });
 }
 })();
+/* anciennes adresses : /infirmiers/#tarifs et compagnie */
+(function () { var v = { quartiers: 'trouver-un-infirmier/', message: 'trouver-un-infirmier/#message', equipe: 'notre-equipe/', soins: 'soins/', tarifs: 'tarifs/', questions: 'questions-frequentes/' }[location.hash.slice(1)]; if (v && location.pathname === '/infirmiers/') location.replace('/infirmiers/' + v); })();
 (function () {
 var TEL = '06 65 94 24 20', d = document, $ = function (t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
 var menus = [].slice.call(d.querySelectorAll('.menu'));
 d.addEventListener('click', function (e) { menus.forEach(function (m) { if (m.open && (!m.contains(e.target) || e.target.closest('li a'))) m.open = false; }); });
 d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = menus.filter(function (x) { return x.open; })[0]; if (m) { m.open = false; m.firstElementChild.focus(); } else if (box && !box.hidden) fermer(); } });
 var infi = ['Un soin infirmier', 'soin'], pro = ['Un autre professionnel', 'metiers'], debut = ['Autre question', 'debut'];
-var tel = ['Appeler le ' + TEL, 'tel:+33665942420'], mail = ['Demander à être rappelé', '/infirmiers/#message'];
+var tel = ['Appeler le ' + TEL, 'tel:+33665942420'], mail = ['Demander à être rappelé', '/infirmiers/trouver-un-infirmier/#message'];
 var N = {
 debut: ['Bonjour, que cherchez-vous ?', [], [infi, pro, ['Vos horaires', 'horaires'], ['Faut-il une ordonnance ?', 'ordo'], ['Combien ça coûte ?', 'prix'], ['Quoi préparer ?', 'prep'], ['Venir au cabinet', 'venir']]],
 soin: ['Où habitez-vous ?', [], [['Dans le 15e', 'q15'], ['Dans le 16e', 'q16'], ['Ailleurs', 'loin']]],
@@ -95,11 +97,11 @@ q16: ['Nous passons dans une partie du 16e. Appelez-nous ou écrivez-nous avec v
 loin: ['Nous nous déplaçons seulement dans le 15e et dans une partie du 16e. L’annuaire de l’Assurance maladie vous aidera à trouver un infirmier près de chez vous.', [['Ouvrir l’annuaire santé', 'https://annuairesante.ameli.fr/']], [debut]],
 horaires: ['Les infirmiers passent 7 jours sur 7, à domicile ou au cabinet sur rendez-vous. Pour les autres professionnels, tout est sur leur page.', [], [infi, pro, debut]],
 ordo: ['Oui, pour que la plupart des soins infirmiers soient remboursés. À partir du 1er janvier 2027, le pansement d’une plaie non chirurgicale sera remboursé sans ordonnance.', [], [infi, ['Combien ça coûte ?', 'prix'], debut]],
-prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %. Le tiers payant est pratiqué, mutuelles comprises.', [['Voir les tarifs des soins', '/infirmiers/#tarifs']], [infi, debut]],
+prix: ['Pour les soins infirmiers, l’Assurance maladie rembourse 60 % du tarif et votre mutuelle peut compléter. Les soins liés à une affection de longue durée sont pris en charge à 100 %. Le tiers payant est pratiqué, mutuelles comprises.', [['Voir les tarifs des soins', '/infirmiers/tarifs/']], [infi, debut]],
 prep: ['L’ordonnance, la carte Vitale, l’attestation de mutuelle et, si vous en avez un, le compte rendu d’hospitalisation.', [], [infi, debut]],
-sang: ['Oui, mais pas tous les infirmiers : une petite goutte rouge indique ceux qui en font, parfois seulement pour leurs patients chroniques. Nous travaillons surtout avec les laboratoires Biogroup, et parfois avec Cerballiance. Si vous avez un autre laboratoire, dites-le-nous en appelant.', [tel, ['Voir nos infirmiers', '/infirmiers/#equipe']], [['Quoi préparer ?', 'prep'], debut]],
+sang: ['Oui, mais pas tous les infirmiers : une petite goutte bleue indique ceux qui en font, parfois seulement pour leurs patients chroniques. Nous travaillons surtout avec les laboratoires Biogroup, et parfois avec Cerballiance. Si vous avez un autre laboratoire, dites-le-nous en appelant.', [tel, ['Tout savoir', '/infirmiers/soins/prise-de-sang/']], [['Quoi préparer ?', 'prep'], debut]],
 venir: ['10-12 villa Thoreton, 75015 Paris, au rez-de-chaussée avec une rampe. Métro Lourmel, ligne 8, à 4 minutes à pied.', [['Ouvrir l’itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=12+villa+Thoreton+75015+Paris']], [debut]],
-metiers: ['Qui souhaitez-vous voir ?', [], [['Neuropsychologue', 'neuro'], ['Sage-femme', 'sage'], ['Ostéopathe', 'osteo'], ['Orthophoniste', 'ortho'], infi, ['Hypnothérapeute', 'hypno'], ['Groupes d’habiletés sociales', 'groupe']]],
+metiers: ['Qui souhaitez-vous voir ?', [], [infi, ['Neuropsychologue', 'neuro'], ['Orthophoniste', 'ortho'], ['Ostéopathe', 'osteo'], ['Sage-femme', 'sage'], ['Groupes d’habiletés sociales', 'groupe'], ['Hypnothérapeute', 'hypno']]],
 neuro: ['Mélissa Dailly, psychologue TCC et neuropsychologue, reçoit à partir de 8 ans.', [['Voir sa page', '/neuropsychologue/']], [debut]],
 sage: ['Lorinda Tann, sage-femme conventionnée, assure le suivi de grossesse et le suivi gynécologique.', [['Voir sa page', '/sage-femme/']], [debut]],
 osteo: ['Yanis Hannouche, ostéopathe, reçoit du nourrisson à la personne âgée.', [['Voir sa page', '/osteopathe/']], [debut]],

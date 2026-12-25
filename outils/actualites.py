@@ -23,10 +23,10 @@ def verifier(L):
         if l and (not l['url'].startswith('https://') or not ok(OFFICIEL+CABINET)): err.append(f'{i} : lien refusé')
         if n['categorie']!='Au cabinet' and not (l and ok(OFFICIEL)): err.append(f'{i} : il faut une source officielle')
     return err
-def carte(n): return f'<article class="actu"><p class="cat">{e(n["categorie"])}</p><h3><a href="/actualites/#{n["id"]}">{e(n["titre"])}</a></h3><p>{e(n["resume"])}</p></article>'
+def carte(n): return f'<article class="actu"><p class="cat">{e(n["categorie"])}</p><h3><a href="/actualites/{n["id"]}/">{e(n["titre"])}</a></h3><p>{e(n["resume"])}</p></article>'
 def article(n):
     l=n.get('lien'); lien=f'<p><a href="{e(l["url"])}">{e(l["texte"])}</a></p>' if l else ''
-    return f'<article id="{n["id"]}" class="article"><p class="cat">{e(n["categorie"])}, <time datetime="{n["date"]}">{fd(n["date"])}</time></p><h2>{e(n["titre"])}</h2><p><strong>{e(n["resume"])}</strong></p>{"".join(f"<p>{e(p)}</p>" for p in n["texte"])}{lien}</article>'
+    return f'<article id="{n["id"]}" class="article"><p class="cat">{e(n["categorie"])}, <time datetime="{n["date"]}">{fd(n["date"])}</time></p><h2><a href="/actualites/{n["id"]}/">{e(n["titre"])}</a></h2><p><strong>{e(n["resume"])}</strong></p>{"".join(f"<p>{e(p)}</p>" for p in n["texte"])}{lien}</article>'
 def cartes(L): return ''.join(map(carte,L[:3]))
 def articles(L): return ''.join(map(article,L))
 def remplacer(f,html):
