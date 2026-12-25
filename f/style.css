@@ -140,3 +140,12 @@ body:has(#moi) .aide{display:none}
 .pageinf{padding-top:44px}.quartl{columns:2 260px;margin:22px 0 0;padding:0;list-style:none}.quartl li{break-inside:avoid;padding:9px 0;border-bottom:1px solid #D5E5EC}
 @media(min-width:641px){.menu:not(.utiles) li a{padding-top:5px;padding-bottom:5px}}
 @media(min-width:900px){.metiers.six{grid-template-columns:repeat(3,1fr)}.trois.quatre-c{grid-template-columns:repeat(4,1fr)}.trois.quatre-c .carte{padding:24px 20px}}
+.binomes .plan path[data-q],.binomes .plan path.a15,.binomes .plan path.a16{fill:#D3E3EB;stroke:#fff;transition:fill .35s}.binomes .plan text{fill:#16323F}
+.zones{display:grid;gap:20px;margin-top:24px}.zplan{max-width:340px;width:100%;margin:0 auto}.zdroite{min-width:0}
+.znav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.znav p{margin:0;text-align:center;line-height:1.3}.znav b{font:400 21px/1.2 Questrial,sans-serif;color:#236889}.znav span{display:block;font-size:14px;color:#46616D}.znav i{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(22,50,63,.25)}
+.znav button{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:16px;background:#EAF3F7;box-shadow:0 5px 0 #B5CEDA;cursor:pointer;transition:transform .16s var(--r),box-shadow .12s;-webkit-tap-highlight-color:transparent}.znav button:active{transform:translateY(5px);box-shadow:0 0 0 #B5CEDA}.znav button:disabled{opacity:.4;cursor:default}.znav svg{width:24px;height:24px;fill:none;stroke:#236889;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.glisse{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 0 14px;scrollbar-width:thin;scrollbar-color:#B5CEDA transparent}.glisse .fiche{flex:0 0 90%;scroll-snap-align:start;border-top:8px solid var(--t);opacity:1;transform:none}.glisse .ruban{background:var(--t)}
+@media(max-width:640px){.zplan{max-width:270px}}
+@media(min-width:900px){.zones{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}.zplan{max-width:none;position:sticky;top:120px}.zplan .plan{max-height:calc(100dvh - 160px)}.glisse .fiche{flex-basis:92%}}
+@media(max-width:640px){.glisse .fiche{padding:20px 16px}.glisse .paire{gap:10px}.glisse .pers{padding:12px}}
+.fiche img.visage{height:auto;aspect-ratio:1;max-width:100%;object-fit:cover}
