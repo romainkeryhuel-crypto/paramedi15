@@ -191,3 +191,4 @@ body:has(#moi) .aide{display:none}
 @media(max-width:640px){.glisse .pers .sang{font-size:14px;gap:4px;padding:4px 10px 4px 7px;margin-left:-4px}.glisse .pers>svg,.glisse .pers>img.visage{flex-basis:70px;width:70px;height:70px}.glisse .pers{gap:12px;padding:12px}}
 .mel{overflow-wrap:anywhere;font-size:15px}.melc{margin:0 0 14px!important;text-align:center}
 @media(max-width:640px){.pers .mel{font-size:13.5px;letter-spacing:-.1px}}
+@media(max-width:640px){.hero.court .l{padding-top:24px;padding-bottom:28px}.hero.court .btns{margin-top:18px}.hero.court+.binomes{padding-top:32px}}
