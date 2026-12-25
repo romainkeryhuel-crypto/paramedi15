@@ -82,8 +82,8 @@ g.dataset.h = 'ok'; maj();
 (function () {
 var V = $('visite'); if (!V) return; var R = $('v-recap'), T = $('v-txt'), S = $('v-st'), av = false;
 function coches(n) { return [].map.call(V.querySelectorAll('[name=' + n + ']:checked'), function (x) { return x.value; }); }
-function faire() { var s = coches('vsoin'), g = coches('vfrag'), a = [], n = 0, c = 0, bsi = false; $('v-dac').hidden = !g.length;
-[].forEach.call(V.querySelectorAll('.vl'), function (l, i) { var x = l.querySelector(':checked'); if (!x) return; if (x.value > 0) { n++; if (i < 3) bsi = true; } if (x.value > 1) c++; a.push('- ' + l.querySelector('p').textContent + ' : ' + x.parentNode.textContent.toLowerCase()); });
+function faire() { var s = coches('vsoin'), u = !!V.querySelector('[data-auto]:checked'), g = u ? coches('vfrag') : [], a = [], n = 0, c = 0, bsi = false; $('v-auto').hidden = !u; $('v-dac').hidden = !g.length;
+if (u) [].forEach.call(V.querySelectorAll('.vl'), function (l, i) { var x = l.querySelector(':checked'); if (!x) return; if (x.value > 0) { n++; if (i < 3) bsi = true; } if (x.value > 1) c++; a.push('- ' + l.querySelector('p').textContent + ' : ' + x.parentNode.textContent.toLowerCase()); });
 if (s.indexOf('Aide à la toilette') >= 0) bsi = true;
 var dac = g.length && V.querySelector('[name=vdac]').checked, o = []; if (!s.length && !a.length && !g.length) return '';
 if (s.length) o.push('SOINS\n' + s.map(function (x) { return '- ' + x; }).join('\n')); if (a.length) o.push('AU QUOTIDIEN\n' + a.join('\n')); if (g.length) o.push('EN CE MOMENT\n' + g.map(function (x) { return '- ' + x; }).join('\n'));
