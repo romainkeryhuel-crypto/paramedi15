@@ -14,5 +14,11 @@ var t; g.addEventListener('scroll', function () { cancelAnimationFrame(t); t = r
 [].forEach.call(B, function (b) { b.addEventListener('click', function () { va(ici + +b.dataset.pas); }); });
 g.addEventListener('keydown', function (e) { if (e.target !== g) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); va(ici + (e.key === 'ArrowRight' ? 1 : -1)); } });
 P.forEach(function (p) { p.addEventListener('click', function () { for (var k = 1; k <= F.length; k++) { var i = (ici + k) % F.length; if (F[i].dataset.zones.split(' ').indexOf(p.dataset.q) >= 0) { va(i); return; } } }); });
+/* glisser aussi sur le plan */
+var x0 = null, y0, zp = S.querySelector('.zplan');
+zp.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+zp.addEventListener('touchend', function (e) { if (x0 === null) return; var c = e.changedTouches[0], x = c.clientX - x0, y = c.clientY - y0; x0 = null; if (Math.abs(x) > 40 && Math.abs(x) > 1.4 * Math.abs(y)) { if (e.cancelable) e.preventDefault(); va(ici + (x < 0 ? 1 : -1)); } });
 montre(0);
+/* petit mouvement d'invitation, une seule fois, quand les fiches arrivent à l'écran */
+if (doux === 'smooth' && 'IntersectionObserver' in window && matchMedia('(max-width:899px)').matches) { var o = new IntersectionObserver(function (r) { if (!r[0].isIntersecting) return; o.disconnect(); if (g.scrollLeft < 4) F.forEach(function (f) { f.classList.add('invite'); }); }, { threshold: .15 }); o.observe(g); }
 })();
