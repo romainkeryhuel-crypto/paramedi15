@@ -180,3 +180,12 @@ body:has(#moi) .aide{display:none}
 @media(min-width:1061px){.tete{column-gap:10px;flex-wrap:nowrap}.tete nav{gap:8px}.tete nav>a,.tete .menu summary{padding:0 13px!important}}
 @media(max-width:640px){.tete .suis span{display:none}.tete{column-gap:10px}.tete .suis a,.tete .son{width:40px;height:40px}}
 @media(min-width:1061px) and (max-width:1170px){.tete{flex-wrap:wrap}.tete nav{order:3;flex-basis:100%}}
+.plus{margin:0 0 12px}.plus summary{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 18px;border-radius:16px;background:#236889;color:#fff;font-weight:600;list-style:none;cursor:pointer;box-shadow:0 4px 0 #143F54;transition:transform .16s var(--r),box-shadow .12s;-webkit-tap-highlight-color:transparent}.plus summary::-webkit-details-marker{display:none}.plus summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid #F0C94F;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s var(--r)}.plus[open] summary::after{transform:translateY(4px) rotate(225deg)}.plus summary:active{transform:translateY(4px);box-shadow:0 0 0 #143F54}
+.plus>div{margin-top:14px;padding:18px;border-radius:18px;background:#fff;animation:monte .3s var(--r)}.plus blockquote{margin:0 0 14px;padding-left:14px;border-left:4px solid #F0C94F;font-size:18px;line-height:1.45;color:#236889}.plus h5{margin:12px 0 2px;font:600 15px/1.4 Montserrat,sans-serif}.plus p{margin:0!important;font-size:16px;line-height:1.5}.plus dl{margin:12px 0 0!important}.plus dl div:first-child{border-top:0}
+.binome>.b{display:flex;justify-content:center;text-align:center}
+.binome .paire{margin-bottom:16px}
+@media(max-width:899px){.znav{background:#fff}}
+@media(max-width:640px){.znav{top:133px;margin:0 -24px 10px;padding:8px 24px 10px;border-radius:0}}
+.pers a[href^="tel"]{white-space:nowrap}
+@media(max-width:640px){.glisse .paire{display:grid;grid-template-columns:1fr;gap:10px}.glisse .pers{display:flex;align-items:center;gap:14px;padding:12px 14px}.glisse .pers>svg,.glisse .pers>img.visage{flex:0 0 76px;width:76px;height:76px;margin:0!important}.glisse .pers.attente>svg{flex-basis:52px;width:52px;height:52px}.glisse .pers>div{min-width:0}.glisse .pers .sang{white-space:nowrap}.sans-aide .haut-page{opacity:0;visibility:hidden}}
+@media(max-width:640px){.glisse .pers .sang{font-size:14px;gap:4px;padding:4px 10px 4px 7px;margin-left:-4px}.glisse .pers>svg,.glisse .pers>img.visage{flex-basis:70px;width:70px;height:70px}.glisse .pers{gap:12px;padding:12px}}
