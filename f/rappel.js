@@ -6,10 +6,38 @@ function qui() { var l = cible ? [I[cible]] : Object.keys(I).map(function (k) { 
 function copie() { return f.elements.mt.value === 'non' && f.elements.cpts.checked && !$('cpts-oui').hidden; }
 function medt() { var non = f.elements.mt.value === 'non', s = sel.value > '082' && sel.value < '100'; $('cpts-oui').hidden = !non || s; $('cpts-16').hidden = !non || !s; }
 function etat() { medt(); var l = qui(), g = [].concat.apply([], l.map(function (b) { return b.gens; })).map(function (x) { return x.nom; }), n = g.length > 1 ? g.slice(0, -1).join(', ') + ' et ' + g[g.length - 1] : g[0] || '';
-$('vers').textContent = n ? 'Votre demande part à ' + n + ', avec le mail de garde du cabinet en copie.' : sel.value ? 'Votre demande part au mail de garde, qui prévient les infirmiers de votre quartier.' : 'Choisissez votre quartier : votre demande part aux infirmiers qui y passent.';
+$('vers').textContent = n ? 'Votre demande part à ' + n + ', avec le mail de garde du cabinet en copie.' : sel.value ? 'Votre demande part au mail de garde, qui prévient les infirmiers de votre quartier.' : 'Écrivez l’adresse : votre demande part aux infirmiers du quartier.';
 $('aqui').textContent = n ? 'à ' + n + (copie() ? ', au cabinet infirmier et à la CPTS Paris 15' : ' et au cabinet infirmier') : copie() ? 'au cabinet infirmier et à la CPTS Paris 15' : 'au cabinet infirmier'; $('adr').textContent = [].concat.apply([], l.map(function (b) { return b.mails; })).concat(G, copie() ? C : []).join(', '); sec.hidden = true; st.textContent = ''; }
 window.rappel = function (id) { cible = ''; sel.value = id; etat(); };
 sel.addEventListener('change', function () { cible = ''; etat(); });
+/* adresse : proposée pendant la frappe, à partir d'une liste de rues gardée sur le site ; le quartier suit */
+(function () {
+var A = f.elements.adresse, U = $('rues'), H = $('adr-aide'), D = null, charge = null, R = [], k = -1, auto = false;
+var net = function (t) { return t.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+var AB = { r: 'rue', av: 'avenue', ave: 'avenue', bd: 'boulevard', bld: 'boulevard', blvd: 'boulevard', boul: 'boulevard', pl: 'place', sq: 'square', imp: 'impasse', all: 'allee', st: 'saint', ste: 'sainte', dr: 'docteur', gal: 'general', mal: 'marechal' }, VIDE = /^(de|du|des|la|le|les|l|d|a|au|aux|et)$/;
+function lire() { return charge = charge || fetch('/f/adresses.json?v=131fe552').then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (l) { D = l.map(function (x) { var n = net(x[0]); return { v: x[0], a: x[1], c: x[2], n: n, m: n.split(' ') }; }); }).catch(function () { charge = null; }); }
+function couper(t) { var m = t.replace(/,?\s*(75\s?\d{3}\b.*|paris\b.*)$/i, '').match(/^\s*(\d{1,4})\s*(bis|ter|quater|[a-d](?=[\s,]))?[\s,]*(.*)$/i); return m ? { n: +m[1], s: (m[2] || '').toLowerCase(), r: m[3] } : { n: 0, s: '', r: t.replace(/,?\s*(75\s?\d{3}\b.*|paris\b.*)$/i, '') }; }
+function quart(o, n) { if (o.c.indexOf('=') < 0) return o.c; if (!n) return ''; var g = o.c.split('|')[n % 2 ? 0 : 1] || o.c.split('|')[n % 2 ? 1 : 0], q = ''; g.split(',').forEach(function (x, i) { x = x.split('='); if (!i || +x[0] <= n) q = x[1]; }); return q; }
+function chercher(t) { var w = net(t).split(' ').map(function (x, i) { return i < 2 && AB[x] || x; }), W = w.filter(function (x, i) { return x && (!VIDE.test(x) || i === w.length - 1 && w.length < 2); }); if (!W.length || W.join('').length < 2) return []; var z = w.join(' ');
+return D.map(function (o) { var p = 0, ok = W.every(function (x) { var i = o.m.findIndex(function (y) { return y.indexOf(x) === 0; }); if (i < 0) return false; p += i + (o.m[i] === x ? 0 : .5); return true; }); return ok ? { o: o, p: o.n === z ? -9 : p + o.m.length / 9 } : null; }).filter(Boolean).sort(function (a, b) { return a.p - b.p; }).slice(0, 6).map(function (x) { return x.o; }); }
+function texte(o, c) { return (c.n ? c.n + (c.s ? ' ' + c.s : '') + ' ' : '') + o.v + ', ' + (o.a === 15 ? '75015' : '75016') + ' Paris'; }
+function fermer() { U.hidden = true; k = -1; A.setAttribute('aria-expanded', 'false'); A.removeAttribute('aria-activedescendant'); }
+function poser(q) { if (q) { sel.value = q; auto = true; sel.classList.remove('manque', 'trouve'); void sel.offsetWidth; sel.classList.add('trouve'); etat(); } else if (auto) { sel.value = ''; auto = false; sel.classList.remove('trouve'); etat(); } }
+function dire(t) { if (H.textContent !== t) H.textContent = t; }
+function choisir(o) { var c = couper(A.value), q = quart(o, c.n); A.value = texte(o, c); fermer(); A.classList.remove('manque'); poser(q);
+if (!c.n) { dire('Ajoutez le numéro devant la rue.'); A.focus(); try { A.setSelectionRange(0, 0); } catch (e) {} } else { dire('Quartier trouvé : ' + sel.options[sel.selectedIndex].text + '.'); if (window.son) son('bravo'); } }
+function peindre() { U.textContent = ''; var c = couper(A.value); R.forEach(function (o, i) { var l = d.createElement('li'), b = d.createElement('b'), s = d.createElement('span'); l.id = 'rue' + i; l.setAttribute('role', 'option'); l.setAttribute('aria-selected', i === k); b.textContent = (c.n ? c.n + (c.s ? ' ' + c.s : '') + ' ' : '') + o.v; s.textContent = 'Paris ' + o.a + 'e'; l.appendChild(b); l.appendChild(s); l.addEventListener('mousedown', function (e) { e.preventDefault(); }); l.addEventListener('click', function () { choisir(o); }); U.appendChild(l); }); U.hidden = !R.length; A.setAttribute('aria-expanded', String(!!R.length)); if (k >= 0) A.setAttribute('aria-activedescendant', 'rue' + k); else A.removeAttribute('aria-activedescendant'); }
+function exact() { var c = couper(A.value), z = net(c.r).split(' ').map(function (x, i) { return !i && AB[x] || x; }).join(' '), g = /75[01]16\b/.test(A.value) ? 16 : /75015\b/.test(A.value) ? 15 : 0, l = D ? D.filter(function (o) { return o.n === z && (!g || o.a === g); }) : []; return l.length === 1 ? { o: l[0], c: c } : null; }
+function suivre() { if (!D) return; var e = exact(), c = couper(A.value); k = -1; R = c.r.length > 1 ? chercher(c.r) : [];
+if (e && e.c.n) { poser(quart(e.o, e.c.n)); if (/750?1/.test(A.value)) R = []; dire(sel.value && auto ? 'Quartier trouvé : ' + sel.options[sel.selectedIndex].text + '.' : ''); } else { poser(''); dire(c.r.length > 3 && !R.length ? 'Nous ne trouvons pas cette rue dans le 15e ni dans le 16e. Vérifiez-la, ou choisissez le quartier.' : !c.n && e ? 'Ajoutez le numéro devant la rue.' : ''); }
+peindre(); }
+A.addEventListener('focus', function () { lire().then(function () { if (A.value && d.activeElement === A) suivre(); }); });
+A.addEventListener('input', function () { lire().then(suivre); });
+A.addEventListener('blur', function () { setTimeout(fermer, 150); });
+A.addEventListener('change', function () { lire().then(function () { var e = D && exact(); if (e && e.c.n) { poser(quart(e.o, e.c.n)); } }); });
+A.addEventListener('keydown', function (e) { if (U.hidden) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : -1) + R.length + (k < 0 && e.key === 'ArrowUp' ? 1 : 0)) % R.length; peindre(); } else if (e.key === 'Enter') { e.preventDefault(); choisir(R[Math.max(k, 0)]); } else if (e.key === 'Escape') fermer(); });
+sel.addEventListener('change', function () { auto = false; sel.classList.remove('trouve'); });
+})();
 [].forEach.call(f.querySelectorAll('[name=mt],[name=cpts]'), function (x) { x.addEventListener('change', etat); });
 function role() { var p = f.elements.qui.value === 'proche'; $('proche').hidden = !p; $('letel').textContent = p ? 'Votre téléphone' : 'Téléphone'; }
 [].forEach.call(f.querySelectorAll('[name=qui]'), function (x) { x.addEventListener('change', role); }); role();
@@ -18,11 +46,12 @@ if (vole && location.hash === '#message') vole.open = true;
 var pb = new URLSearchParams(location.search).get('binome'); if (pb && I[pb]) { cible = pb; etat(); }
 f.addEventListener('submit', function (e) {
 e.preventDefault(); var v = function (n) { return f.elements[n].value.trim(); }, m = [], p = f.elements.qui.value === 'proche', L = function (t, x) { return x ? t + ' : ' + x + '\n' : ''; };
-[['prenom', 'le prénom'], ['nom', 'le nom'], ['tel', 'le téléphone'], ['quartier', 'le quartier'], ['adresse', 'l’adresse']].forEach(function (x) { if (!v(x[0])) m.push(x); }); if (p && !v('cnom')) m.push(['cnom', 'votre nom']);
+[['prenom', 'le prénom'], ['nom', 'le nom'], ['tel', 'le téléphone'], ['adresse', 'l’adresse'], ['quartier', 'le quartier']].forEach(function (x) { if (!v(x[0])) m.push(x); }); if (p && !v('cnom')) m.push(['cnom', 'votre nom']);
+if (v('adresse') && !/^\D{0,12}\d/.test(v('adresse'))) m.push(['adresse', 'le numéro de la rue']);
 if (v('tel') && v('tel').replace(/\D/g, '').length < 9) m.push(['tel', 'un téléphone complet']);
 sec.hidden = true; [].forEach.call(f.querySelectorAll('.manque'), function (x) { x.classList.remove('manque'); });
 st.classList.toggle('erreur', !!m.length || !f.elements.ok.checked);
-function oups(l) { son('oups'); l.forEach(function (n) { var x = f.elements[n]; x.classList.add('manque'); var q = x.closest('label'); q.classList.remove('secoue'); void q.offsetWidth; q.classList.add('secoue'); }); }
+function oups(l) { son('oups'); l.forEach(function (n) { var x = f.elements[n]; x.classList.add('manque'); var q = x.closest('label,.adr'); q.classList.remove('secoue'); void q.offsetWidth; q.classList.add('secoue'); }); }
 if (m.length) { oups(m.map(function (x) { return x[0]; })); st.textContent = 'Il manque : ' + m.map(function (x) { return x[1]; }).join(', ') + '.'; f.elements[m[0][0]].focus(); return; }
 if (!f.elements.ok.checked) { oups(['ok']); st.textContent = 'Cochez la case d’accord pour préparer le mail.'; f.elements.ok.focus(); return; }
 var l = qui(), a = [].concat.apply([], l.map(function (b) { return b.mails; })), quart = sel.options[sel.selectedIndex].text;
