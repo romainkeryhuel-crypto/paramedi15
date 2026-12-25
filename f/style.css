@@ -189,3 +189,5 @@ body:has(#moi) .aide{display:none}
 .pers a[href^="tel"]{white-space:nowrap}
 @media(max-width:640px){.glisse .paire{display:grid;grid-template-columns:1fr;gap:10px}.glisse .pers{display:flex;align-items:center;gap:14px;padding:12px 14px}.glisse .pers>svg,.glisse .pers>img.visage{flex:0 0 76px;width:76px;height:76px;margin:0!important}.glisse .pers.attente>svg{flex-basis:52px;width:52px;height:52px}.glisse .pers>div{min-width:0}.glisse .pers .sang{white-space:nowrap}.sans-aide .haut-page{opacity:0;visibility:hidden}}
 @media(max-width:640px){.glisse .pers .sang{font-size:14px;gap:4px;padding:4px 10px 4px 7px;margin-left:-4px}.glisse .pers>svg,.glisse .pers>img.visage{flex-basis:70px;width:70px;height:70px}.glisse .pers{gap:12px;padding:12px}}
+.mel{overflow-wrap:anywhere;font-size:15px}.melc{margin:0 0 14px!important;text-align:center}
+@media(max-width:640px){.pers .mel{font-size:13.5px;letter-spacing:-.1px}}
