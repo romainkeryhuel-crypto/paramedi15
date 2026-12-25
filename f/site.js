@@ -121,7 +121,7 @@ pharma: ['Pour trouver la pharmacie de garde la plus proche, le plus simple est 
 deces: ['Un médecin, ou un infirmier formé, doit venir constater le décès. Au moindre doute, ou si personne ne peut venir, appelez le 15.', [['Appeler le 15', 'tel:15'], ['Qui appeler, que faire', '/coordination/en-cas-de-deces/']], [debut]],
 certif: ['La certification concerne 7 professions, dont les infirmiers et les sages-femmes : 8 actions à réaliser, en quatre axes. Nous avons réuni des idées, des organismes et des sorties à Paris.', [['Voir Ma certif', '/coordination/ma-certif/']], [debut]],
 materiel: ['Pour un lit, un matelas, une perfusion, des poches ou de l’oxygène, des prestataires livrent chez vous, sur ordonnance. Vous choisissez le vôtre.', [['Voir les prestataires', '/coordination/materiel-medical/']], [infi, debut]],
-actu: ['La vie du cabinet et ce qui change dans la profession sont dans nos actualités.', [['Lire les actualités', '/actualites/']], [debut]],
+actu: ['Les événements sont dans l’agenda, et les nouvelles dans la newsletter.', [['Voir l’agenda', '/agenda-paris-15/'], ['Lire la newsletter', '/actualites/']], [debut]],
 urgence: ['Si c’est une urgence, n’attendez pas de réponse ici : appelez le 15, ou le 112. Par SMS, pour les personnes sourdes ou malentendantes : 114.', [['Appeler le 15', 'tel:15']], [debut]],
 crise: ['Vous comptez, et vous pouvez en parler maintenant. Le 3114 répond jour et nuit, gratuitement. En danger immédiat, appelez le 15.', [['Appeler le 3114', 'tel:3114'], ['Appeler le 15', 'tel:15']], [debut]],
 rien: ['Je ne connais pas la réponse, mais un infirmier peut vous la donner. Appelez-nous, ou écrivez au mail de garde.', [tel, mail], [pro, debut]]
