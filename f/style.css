@@ -157,3 +157,8 @@ body:has(#moi) .aide{display:none}
 @media(prefers-reduced-motion:reduce){.geste svg,.glisse .fiche.invite{animation:none}}
 @media(max-width:899px){.zplan{max-width:none!important;margin:0 -24px;width:auto}.zplan .plan{max-width:300px;margin:0 auto}}
 @media(max-width:640px){.zplan .plan{max-width:250px}}
+.logo-r{width:24px;height:24px;fill:currentColor!important;stroke:none!important;flex:none}
+.reseaux .b{background:#236889;color:#fff;border-color:#236889;box-shadow:0 5px 0 #143F54}.reseaux .b .logo-r{color:#F0C94F}
+.bandeau{background:#143F54;color:#fff}.bandeau>div{display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:1160px;margin:0 auto;padding:0 24px}.bandeau a{color:#fff;text-decoration:none;display:flex;align-items:center;min-height:44px}.bandeau .mot{margin-right:10px;font-weight:600;font-size:15px}.bandeau .mot:hover{text-decoration:underline}.bandeau .r{justify-content:center;width:44px;color:#F0C94F;transition:transform .2s var(--r)}.bandeau .r .logo-r{width:21px;height:21px}.bandeau .r:active{transform:scale(.88)}.bandeau :focus-visible{outline-color:#F0C94F;outline-offset:-4px}
+@media(hover:hover){.bandeau .r:hover{transform:translateY(-2px) scale(1.1)}}
+@media(max-width:640px){.bandeau>div{padding:0 14px 0 24px}.bandeau .mot{margin-right:auto}}
