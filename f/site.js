@@ -29,6 +29,7 @@ if (b) { etat(); b.addEventListener('click', function () { if (actif) son('ferme
 function quel(e) {
 var c = e.closest && e.closest('a,button,summary,select,.plan path[data-q],.accord,.puces label,.liste label'); if (!c || c.disabled) return '';
 if (c.matches('.son,.aide,[data-question],[type=submit],[data-muet]')) return '';
+if (c.matches('.a-sous>a') && doigt) return c.parentNode.classList.contains('ouvert') ? 'ferme' : 'ouvre';
 if (c.matches('.tete>a')) return 'bulle1';
 if (c.matches('.tete nav>a')) return c.hash ? 'bulle2' : 'bulle1';
 if (c.matches('select')) return 'ouvre';
@@ -37,8 +38,8 @@ if (c.matches('[data-q],label')) return 'choix';
 return 'touche';
 }
 /* au relâchement du doigt, et seulement s'il n'a pas glissé : pas de son en faisant défiler la page */
-var x, y, vu = 0;
-d.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; }, true);
+var x, y, vu = 0, doigt = false;
+d.addEventListener('pointerdown', function (e) { doigt = e.pointerType !== 'mouse'; x = e.clientX; y = e.clientY; }, true);
 d.addEventListener('pointerup', function (e) { if (e.button || Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) return; var n = quel(e.target); if (n) { vu = Date.now(); son(n); } }, true);
 d.addEventListener('click', function (e) { if (Date.now() - vu < 600 || e.target.matches('input')) return; var n = quel(e.target); if (n) son(n); }, true);
 d.addEventListener('change', function (e) { if (e.target.matches('select')) son('choix'); }, true);
@@ -50,6 +51,12 @@ if (ici) { e.preventDefault(); scrollTo({ top: 0, behavior: calme ? 'auto' : 'sm
 if (!actif || !ctx) return;
 e.preventDefault(); var t0 = Date.now(), parti = 0;
 (function attend() { var t = Date.now(); if (!parti && ctx.state === 'running') parti = t; if (parti && t - parti >= 130 || t - t0 >= 330) location.href = a.href; else setTimeout(attend, 15); })();
+});
+/* sous-menu Infirmiers : la souris l'ouvre en passant dessus (CSS), le doigt ou le clavier en appuyant */
+[].forEach.call(d.querySelectorAll('.a-sous'), function (li) {
+var a = li.firstElementChild, m = li.closest('details'), met = function (o) { li.classList.toggle('ouvert', o); a.setAttribute('aria-expanded', o); };
+a.addEventListener('click', function (e) { if (!doigt && e.detail) return; e.preventDefault(); e.stopPropagation(); met(!li.classList.contains('ouvert')); if (li.classList.contains('ouvert')) setTimeout(function () { li.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' }); }, 230); });
+m.addEventListener('toggle', function () { if (!m.open) met(false); });
 });
 /* bouton pour remonter : il apparaît après un écran et demi */
 var haut = d.createElement('button'); haut.type = 'button'; haut.className = 'haut-page'; haut.setAttribute('aria-label', 'Remonter en haut de la page'); haut.title = 'Remonter en haut';
