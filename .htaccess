@@ -15,5 +15,5 @@ Header set Cache-Control "no-cache"
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self' mailto:; frame-ancestors 'self'"
+Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://opendata.paris.fr; form-action 'self' mailto:; frame-ancestors 'self'"
 </IfModule>

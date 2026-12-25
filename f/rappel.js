@@ -60,6 +60,24 @@ var t = 'Bonjour,\n' + (p ? 'Je vous écris pour un proche qui a besoin d’un i
 txt.textContent = t; sec.hidden = false; son('bravo'); st.textContent = 'Votre messagerie s’ouvre. Il ne reste qu’à appuyer sur Envoyer.';
 location.href = 'mailto:' + G + '?' + (a.length ? 'cc=' + a.join(',') + '&' : '') + 'subject=' + encodeURIComponent('Demande de rappel, ' + quart) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
 });
+/* la guide : elle suit le patient champ par champ, et l'infirmier à vélo avance vers la maison */
+(function () {
+var g = $('guide'); if (!g) return; var mot = g.querySelector('.g-mot'), b = d.body, E = f.elements, avant = -1, quart0 = '', sort, petit = matchMedia('(max-width:899px)');
+function dire(t, h) { if (h) g.dataset.h = h; if (mot.textContent === t) return; mot.textContent = t; g.classList.remove('parle'); void g.offsetWidth; g.classList.add('parle'); }
+function plein(n) { return !!E[n].value.trim(); }
+function faits() { var p = E.qui.value === 'proche', l = [plein('prenom'), plein('nom'), E.tel.value.replace(/\D/g, '').length > 8, /\d/.test(E.adresse.value) && !!sel.value, !!E.mt.value, E.ok.checked]; if (p) l.push(plein('cnom')); return l.filter(Boolean).length / l.length; }
+var P = function () { return E.qui.value === 'proche'; }, DIT = { prenom: function () { return P() ? 'Commençons par le prénom de votre proche.' : 'Commençons par votre prénom.'; }, nom: function () { return P() ? 'Et son nom de famille ?' : 'Enchantée ! Et votre nom ?'; }, cnom: function () { return 'Et vous, comment vous appelez-vous ?'; }, tel: function () { return 'Un numéro pour vous rappeler, et rien d’autre.'; }, adresse: function () { return 'Le numéro puis la rue : je trouve le quartier.'; }, quartier: function () { return 'Pas sûr ? L’adresse suffit, je m’en occupe.'; }, txt: function () { return 'Un moment vous arrange ? Dites-le ici.'; }, ok: function () { return 'Une case à cocher, et c’est fini.'; } };
+function maj(e) { var p = faits(), n = e && e.target && e.target.name; g.style.setProperty('--p', p); if (p !== avant) { if (p > avant && avant >= 0) { g.classList.add('roule'); clearTimeout(sort); sort = setTimeout(function () { g.classList.remove('roule'); }, 900); } avant = p; } g.classList.toggle('arrive', p === 1);
+if (sel.value && sel.value !== quart0 && sel.classList.contains('trouve')) dire('Trouvé ! Quartier ' + sel.options[sel.selectedIndex].text.split(' - ')[0] + '.', 'top'); quart0 = sel.value;
+if (e && e.type === 'change') { if (n === 'mt') dire(E.mt.value === 'non' ? 'Pas de médecin traitant ? On peut vous aider.' : 'Merci, c’est noté.', 'ok'); if (n === 'qui') dire(P() ? 'C’est gentil de l’aider. On y va ?' : 'Très bien, on y va ?', 'top'); }
+if (p === 1 && st.classList.contains('erreur')) { st.textContent = ''; st.classList.remove('erreur'); }
+if (p === 1 && e && e.type !== 'focusin' && !b.classList.contains('parti')) dire('Tout est prêt ! Appuyez sur « Envoyer ».', 'top'); }
+f.addEventListener('focusin', function (e) { var n = e.target.name; if (petit.matches && /^(INPUT|SELECT)$/.test(e.target.tagName) && !/radio|checkbox/.test(e.target.type)) b.classList.add('saisie'); if (DIT[n] && faits() < 1) dire(DIT[n](), 'ok'); });
+f.addEventListener('focusout', function () { setTimeout(function () { var a = d.activeElement; if (!f.contains(a) || /radio|checkbox|submit|button/.test(a.type)) b.classList.remove('saisie'); }, 180); });
+['input', 'change', 'click'].forEach(function (t) { f.addEventListener(t, function (e) { setTimeout(function () { maj(e); }, 90); }); });
+f.addEventListener('submit', function () { setTimeout(function () { if (st.classList.contains('erreur')) dire('Il manque un petit quelque chose, regardez juste là.', 'oups'); else { b.classList.add('parti'); dire('C’est parti ! Appuyez sur Envoyer dans votre mail.', 'top'); } }, 30); });
+g.dataset.h = 'ok'; maj();
+})();
 $('copier').addEventListener('click', function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(txt.textContent).then(function () { b.textContent = 'Texte copié'; son('bravo'); }); });
 etat();
 /* accueil : le métier d'abord */
