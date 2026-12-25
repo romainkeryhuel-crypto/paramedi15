@@ -175,3 +175,8 @@ body:has(#moi) .aide{display:none}
 .binomes .plan text{font-size:21px}
 @media(max-width:640px){.zplan .plan{max-width:none}.zplan{margin:0 -20px}.binomes .plan text{font-size:27px;letter-spacing:-.4px}.znav{top:138px}}
 @media(max-width:640px){.aide{transition:opacity .2s,visibility .2s}.sans-aide .aide{opacity:0;visibility:hidden}}
+.tete .suis{display:flex;align-items:center;gap:10px}.tete .suis a,.tete .son{box-sizing:border-box;flex:none;width:42px;height:42px;border-radius:14px}.tete .suis .logo-r{width:20px;height:20px}.tete .son{border:0;background:#EAF3F7;box-shadow:0 4px 0 #B5CEDA}.tete .suis span{order:0;margin-right:2px;font-size:15px;white-space:nowrap}
+.tete>a{display:flex;align-items:center}
+@media(min-width:1061px){.tete{column-gap:10px;flex-wrap:nowrap}.tete nav{gap:8px}.tete nav>a,.tete .menu summary{padding:0 13px!important}}
+@media(max-width:640px){.tete .suis span{display:none}.tete{column-gap:10px}.tete .suis a,.tete .son{width:40px;height:40px}}
+@media(min-width:1061px) and (max-width:1170px){.tete{flex-wrap:wrap}.tete nav{order:3;flex-basis:100%}}
