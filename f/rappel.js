@@ -56,7 +56,7 @@ function oups(l) { son('oups'); l.forEach(function (n) { var x = f.elements[n]; 
 if (m.length) { oups(m.map(function (x) { return x[0]; })); st.textContent = 'Il manque : ' + m.map(function (x) { return x[1]; }).join(', ') + '.'; f.elements[m[0][0]].focus(); return; }
 if (!f.elements.ok.checked) { oups(['ok']); st.textContent = 'Cochez la case d’accord pour préparer le mail.'; f.elements.ok.focus(); return; }
 var a = cc(), quart = sel.options[sel.selectedIndex].text;
-var t = 'Bonjour,\n' + (p ? 'Je vous écris pour un proche qui a besoin d’un infirmier. Pouvez-vous me rappeler ?' : 'J’ai besoin d’un infirmier. Pouvez-vous me rappeler ?') + '\n\n' + L('Patient', v('prenom') + ' ' + v('nom')) + L('Téléphone à rappeler', v('tel')) + (p ? L('Demande faite par', v('cnom')) : '') + L('Quartier', quart) + L('Adresse', v('adresse')) + L('Quand rappeler', v('txt')) + L('Médecin traitant', { oui: 'oui', non: 'non' }[f.elements.mt.value]) + (copie() ? '\nLa CPTS Paris 15 est en copie : ' + (p ? 'pouvez-vous nous aider à trouver un médecin traitant pour ce patient, et me rappeler ?' : 'pouvez-vous m’aider à trouver un médecin traitant, et me rappeler ?') + '\n' : '') + '\nMerci.';
+var t = 'Bonjour,\n' + (p ? 'Je vous écris pour un proche qui a besoin d’un infirmier. Pouvez-vous me rappeler ?' : 'J’ai besoin d’un infirmier. Pouvez-vous me rappeler ?') + '\n\n' + L('Patient', v('prenom') + ' ' + v('nom')) + L('Téléphone à rappeler', v('tel')) + (p ? L('Demande faite par', v('cnom')) : '') + L('Quartier', quart) + L('Adresse', v('adresse')) + L('Quand rappeler', v('txt')) + L('Médecin traitant', { oui: 'oui', non: 'non' }[f.elements.mt.value]) + (copie() ? '\nLa CPTS Paris 15 est en copie : ' + (p ? 'pouvez-vous nous aider à trouver un médecin traitant pour ce patient, et me rappeler ?' : 'pouvez-vous m’aider à trouver un médecin traitant, et me rappeler ?') + '\n' : '') + (window.recap && window.recap() ? '\nJ’ai préparé un récapitulatif pour notre appel.\n' : '') + '\nMerci.';
 txt.textContent = t; sec.hidden = false; son('bravo'); st.textContent = 'Votre messagerie s’ouvre. Il ne reste qu’à appuyer sur Envoyer.';
 location.href = 'mailto:' + G + '?' + (a.length ? 'cc=' + a.join(',') + '&' : '') + 'subject=' + encodeURIComponent('Demande de rappel, ' + quart) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
 });
@@ -77,6 +77,24 @@ f.addEventListener('focusout', function () { setTimeout(function () { var a = d.
 ['input', 'change', 'click'].forEach(function (t) { f.addEventListener(t, function (e) { setTimeout(function () { maj(e); }, 90); }); });
 f.addEventListener('submit', function () { setTimeout(function () { if (st.classList.contains('erreur')) dire('Il manque un petit quelque chose, regardez juste là.', 'oups'); else { b.classList.add('parti'); dire('C’est parti ! Appuyez sur Envoyer dans votre mail.', 'top'); } }, 30); });
 g.dataset.h = 'ok'; maj();
+})();
+/* préparer la visite : rien ne quitte le téléphone, sauf si le patient partage lui-même */
+(function () {
+var V = $('visite'); if (!V) return; var R = $('v-recap'), T = $('v-txt'), S = $('v-st'), av = false;
+function coches(n) { return [].map.call(V.querySelectorAll('[name=' + n + ']:checked'), function (x) { return x.value; }); }
+function faire() { var s = coches('vsoin'), g = coches('vfrag'), a = [], n = 0, c = 0, bsi = false; $('v-dac').hidden = !g.length;
+[].forEach.call(V.querySelectorAll('.vl'), function (l, i) { var x = l.querySelector(':checked'); if (!x) return; if (x.value > 0) { n++; if (i < 3) bsi = true; } if (x.value > 1) c++; a.push('- ' + l.querySelector('p').textContent + ' : ' + x.parentNode.textContent.toLowerCase()); });
+if (s.indexOf('Aide à la toilette') >= 0) bsi = true;
+var dac = g.length && V.querySelector('[name=vdac]').checked, o = []; if (!s.length && !a.length && !g.length) return '';
+if (s.length) o.push('SOINS\n' + s.map(function (x) { return '- ' + x; }).join('\n')); if (a.length) o.push('AU QUOTIDIEN\n' + a.join('\n')); if (g.length) o.push('EN CE MOMENT\n' + g.map(function (x) { return '- ' + x; }).join('\n'));
+var p = []; if (a.length) p.push('- Aide utile sur ' + n + ' point' + (n > 1 ? 's' : '') + ' sur ' + a.length + (c ? ', dont ' + c + ' en totalité' : '')); if (bsi) p.push('- Bilan de soins infirmiers (BSI) à évaluer'); if (g.length) p.push('- Fragilités : ' + g.length + '. Penser au médecin traitant et au DAC'); if (dac) p.push('- D’accord pour en parler au DAC. Fiche FAMO : paramedi15.fr/famo'); if (p.length) o.push('POUR L’INFIRMIER\n' + p.join('\n'));
+return o.join('\n\n'); }
+window.recap = faire;
+V.addEventListener('change', function () { var t = faire(); T.textContent = t; R.hidden = !t; S.textContent = ''; if (t && !av) son('bravo'); av = !!t; });
+function dit(t) { S.textContent = t; }
+$('v-part').addEventListener('click', function () { var t = 'Récapitulatif pour l’infirmier\n\n' + T.textContent; if (navigator.share) navigator.share({ text: t }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { dit('Texte copié.'); }, function () { dit('Copiez le texte à la main.'); }); else dit('Copiez le texte à la main.'); });
+$('v-eff').addEventListener('click', function () { [].forEach.call(V.querySelectorAll('input'), function (x) { x.checked = false; }); V.dispatchEvent(new Event('change')); dit(''); V.querySelector('summary').focus(); });
+[].forEach.call(V.querySelectorAll('input'), function (x) { x.checked = false; });
 })();
 $('copier').addEventListener('click', function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(txt.textContent).then(function () { b.textContent = 'Texte copié'; son('bravo'); }); });
 etat();
