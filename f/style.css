@@ -277,3 +277,4 @@ select.trouve{border-color:#2F8F6B!important;background-color:#EAF6F0;animation:
 #c-msg{margin:0 0 14px;font-weight:600}#c-msg:empty{display:none}.c-jour{scroll-margin:170px}.c-titre{margin:0;font-size:26px}.c-ev{margin-top:14px;padding:18px 20px 20px;border-radius:22px;background:#fff;border:2px solid #D5E5EC;border-left:10px solid var(--k);overflow-wrap:anywhere}.c-ev h3{margin:2px 0 0;font-size:22px}.c-ev p{margin:8px 0 0}.c-ev .c-cat{margin:0;font-size:14px;font-weight:600;color:#46616D}.c-ev .c-q,.c-avec{font-weight:600}.c-ev .btns{margin-top:16px}.c-jour>.btns{margin-top:18px}
 .c-suivre{margin-top:36px}.c-suivre p{margin:0;max-width:620px}.c-suivre .btns{margin-top:16px}
 @media(min-width:900px){.c-deux{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}.c-carte{padding:26px}.c-j{height:70px;font-size:18px}.c-j u{width:12px;height:12px}.c-j i{height:12px}}
+.binome .relais{margin:18px 0;font-weight:600;line-height:1.45;text-align:center}
